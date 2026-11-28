@@ -11,7 +11,7 @@ This program implements a custom Min-Priority Queue to merge multiple sorted sal
  Algorithm
 --------------------------------------------------------------------------------
 
-step 1: read the input and intialize the data
+step 1: Read the input and intialize the data
 --------------------------------------------------------------------------------
 1. read the sales logs frome standard input, with one register's log per line
 2. assign register numbers starting from 1 according  to the order in wich the logs appear
@@ -19,22 +19,31 @@ step 1: read the input and intialize the data
 4. initialize a position index for each register to track the next sale to be processed
 5. initialize an empty result list to store the merged(time, register)pairs
 
-step 2: implement a custom Min - Priority Queue
+step 2: Implement a custom Min - Priority Queue
 --------------------------------------------------------------------------------
 The priority queue must follow these ordering rules:
 1. an entry with a smaller sale time has higher priority
 2. if two entries have the same sale time, the entry with the smaller register number has higher priority
 
 The priority queue provides two main operations:
-1. insert(entry): add a new entry and restore the heap order by bubbling up
-2. remove_min(): remove and return the highest - priorty entry, then restore the heap order by bubbling down
+1. insert(entry):
+   1.1 place the new entry at the next available position in the binary tree
+   1.2 compare the new entry eith its parent using the priority comparison rules
+   1.3 If the new entry has higher priority than its parent,swap their positions
+   1.4 Repeat the comparison and swapping process until the parent has equal ot higher priority ,or the new wntry reaches the root(bubbling up)
+2. remove_min():
+   2.1 save and remove the root entry, which has the highest priority
+   2.2 move the last entry in the heap to the root position and remove it from its original position
+   2.3 compare the repalcement entry with its existing children and select the child with higher priority
+   2.4 If the selected child has higher priority than the current entry, swap them and move downward (bubbling down)
+   2.5 repeat until the priority order is restored
 
-step 3: initialize the priority Queue
+step 3: Initialize the priority Queue
 --------------------------------------------------------------------------------
 1. examine each register's sales log
 2. if a register's log is empty, skip it
 3. otherwise, insert its first sale into the priority queue as( time, register)
-4. set the register's position index to indicate that its first sale has been processed into the queue
+4. set the register's position index to indicate that the next sale that has not yet been placed in the priority queue
 
 only the first unprocessed sale from each non - empty register is inserted
 
@@ -50,7 +59,7 @@ while the priority queue is not empty:
 5. if the register has no remaining sales, do not insert another entry for it
 6. repeat this process until the priority queue becomes empty
 
-Since each register's log is already sorted, inserting only its next unprocessed sale ensures that its sales are processed in their original increasing order.The priority queue always selects the smallest available sale time. when two sales have the time, the smaller register number is selected first.
+Since each register's log is already sorted, its first unprocessed transaction record is always the smallest among the remaining transactions in that register. Therefore, the smallest transaction record in all remaining logs must be one of the entries currently stored in the priority queue. Removing the highest-priority entry ensures that the next globally smallest transaction record is selected. After processing that record, inserting the next transaction record in the same cash register makes that cash register available for the next selection.
 
 step 5: return the merged result
 --------------------------------------------------------------------------------
