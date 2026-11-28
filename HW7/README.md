@@ -77,6 +77,31 @@ During partitioning, maintain these regions:
 'a[j...hi-1]': elements not yet examined
 'a[hi]': the pivot 
 
+step3: partition the subarray
+1. use j to examine each element from lo to hi - 1
+2. if a[j] is less than or equal to the pivot:
+   2.1 increase i by 1
+   2.2 swap a[i] and a[j]
+   2.3 this movees the curretn value into the region containing values less than or equal to the pivot
+3. if a[j] is greater than the pivot, leave it in place and continue scanning
+4. repeat until all elements before the pibvot have been examined
+
+step4: place the pivot in its fianl position
+1. after the scanning process is complete, swap a [i+1] with a[hi]
+2. this moves the pivot between the two partitioned regions
+3. all values to its left are less than or equal to the pivot, and all values to its right are greater than the pivot
+4. the pivot is now in its final sorted position
+5. set p = i+1 and return this pivot position
+
+step5: recursively sort the left and right parts
+1. call quick_sort(a, lo, p-1) to sort the left subarray
+2. call quick_sort(a, p+1, hi) to sort the right subarray
+3. avoid including the pivot in either recursive call because it is already in its final position
+4. continue partitioning and sorting the smaller subarrays until each subarray contains at most one element
+
+step6:complete the sorting process
+1. when all recursive calls reach the base case, every element is in its correct position
+2. the complete list is sorted in increasing order without requiring a separate merge step
 
 
 
