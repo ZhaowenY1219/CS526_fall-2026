@@ -102,6 +102,10 @@ step5: recursively sort the left and right parts
 step6:complete the sorting process
 1. when all recursive calls reach the base case, every element is in its correct position
 2. the complete list is sorted in increasing order without requiring a separate merge step
+3. return or print the sorted list
+
+the partition comparison uses "<=", so values equal to the pivot are palced in the left partition. This allows repeated values to be handled correctly.
+
 
 
 
