@@ -62,23 +62,23 @@ Partition Method: Lomuto Partition
 
 Step 1: check the base case
 1. start with the current subarray boundaries, 'lo' and 'hi'( Here,'hi' represents the last index of the current subarray
-2. if lo >= hi, the subarray contains at most one element and is already sorted
+2. if 'lo >= hi', the subarray contains at most one element and is already sorted
 3. otherwise, continue with the partition process
 
 step2: choose the pivot
 1. select the last element of the current subarray as the pivot : 'pivot = a[hi]'
-2. initialize the boundary index: i = lo - 1
+2. initialize the boundary index: i = lo - 1 ('i' is used to record the last position of the region that is less than or equal to Pivot)
 3. the index i represents the end of the region containing the values less than or equal to the pivot
-4. set the scanning index j to lo. it will move from left to right until hi - 1
+4. set the scanning index j to lo. it will move from left to right until hi - 1. ( Here, 'j' move rightward from 'lo' until 'hi - 1', checking the elements to the left of the pivot one by one)
 
 During partitioning, maintain these regions:
-'a[lo....i]': values less than or equal to the pivot
-'a[i+1...j-1]': values greater than the pivot
-'a[j...hi-1]': elements not yet examined
-'a[hi]': the pivot 
+1. 'a[lo:i]': values less than or equal to the pivot
+2. 'a[i+1:j-1]': values greater than the pivot
+3. 'a[j:hi-1]': elements not yet examined
+4. 'a[hi]': the pivot 
 
 step3: partition the subarray
-1. use j to examine each element from lo to hi - 1
+1. use 'j' to examine each element from lo to hi - 1
 2. if a[j] is less than or equal to the pivot:
    2.1 increase i by 1
    2.2 swap a[i] and a[j]
