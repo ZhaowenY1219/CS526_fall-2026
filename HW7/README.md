@@ -39,6 +39,21 @@ step3: recursively sort both halves
 step4: merge the two sorted halves
 1. create an empty result list to store the merged values
 2. initialize 2 position indexes, i = 0 and j = 0, to examine the first unprocessed elements in the left and right lists
+3. then, compare left[i] amd right[j]
+4. if left[i] is less than or equal to right [j], append left[i] to the result list and increase i by 1
+5. otherwise, append right[j] to the result list and increase j by 1
+6. repeat the comparison until one of the two lists has no remaining elements
+7. append all remaining elements from the left list, if any
+8. append all remaining elements from the right list, if any
+9. return the merged result list
+
+when two values are euqal, thale the value from the left list first by using " <= ". These preserves the original relative order of equal elements and makes merge sort stable
+
+step5:complete the sorting process
+1. each recursive call returns a sorted sublist
+2. merge the sorted sublists level by level until the entire list has been combined into one sorted list
+3. return the final list in increasing order
+   
 
 
 
