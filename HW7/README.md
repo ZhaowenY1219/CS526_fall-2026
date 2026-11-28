@@ -15,8 +15,8 @@ Problem_1: Introduction
 Problem_1: Algorithm
 --------------------------------------------------------------------------------
 
-part 1: merge sort
-
+Part 1: Merge Sort
+--------------------------------------------------------------------------------
 step 1: check the base case
 1. check the length of the input list
 2. if the list contains zero or one element, return it directly as it is already sorted
@@ -47,13 +47,36 @@ step4: merge the two sorted halves
 8. append all remaining elements from the right list, if any
 9. return the merged result list
 
-when two values are euqal, thale the value from the left list first by using " <= ". These preserves the original relative order of equal elements and makes merge sort stable
+* when two values are euqal, thale the value from the left list first by using " <= ". These preserves the original relative order of equal elements and makes merge sort stable
 
 step5:complete the sorting process
 1. each recursive call returns a sorted sublist
 2. merge the sorted sublists level by level until the entire list has been combined into one sorted list
 3. return the final list in increasing order
    
+Part2: Quick Sort
+--------------------------------------------------------------------------------
+pivot rule: use the last element of the current subarrays as the pivot. each recursive partition selects the alst element of its own subarray as the pivot.
+
+Partition Method: Lomuto Partition
+
+Step 1: check the base case
+1. start with the current subarray boundaries, 'lo' and 'hi'( Here,'hi' represents the last index of the current subarray
+2. if lo >= hi, the subarray contains at most one element and is already sorted
+3. otherwise, continue with the partition process
+
+step2: choose the pivot
+1. select the last element of the current subarray as the pivot : 'pivot = a[hi]'
+2. initialize the boundary index: i = lo - 1
+3. the index i represents the end of the region containing the values less than or equal to the pivot
+4. set the scanning index j to lo. it will move from left to right until hi - 1
+
+During partitioning, maintain these regions:
+'a[lo....i]': values less than or equal to the pivot
+'a[i+1...j-1]': values greater than the pivot
+'a[j...hi-1]': elements not yet examined
+'a[hi]': the pivot 
+
 
 
 
