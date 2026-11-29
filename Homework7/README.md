@@ -227,6 +227,20 @@ each pass builds on the ordering established by the previous, less significant d
 
 for instance, 329 and 355, after processing the ten digit, 329 appears before 355 because its tens digit is smaller. When processing the hundreds digit, both integers have the same digit,3. A stable pass keeps 329 before 355, preserving the ordering established by the previous pass. without stability, the order established by earlier digit passes could be lost, resulting in an incorrectly sorted list
 
+--------------------------------------------------------------------------------
+Problem_2: How to run
+--------------------------------------------------------------------------------
+python3 Homework7/problem2/radix_sort.py Homework7/problem2/Inputs/small.txt
+python3 Homework7/problem2/radix_sort.py Homework7/problem2/Inputs/medium.txt
+python3 Homework7/problem2/radix_sort.py Homework7/problem2/Inputs/large.txt
 
 
+--------------------------------------------------------------------------------
+Problem_3: Introduction
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+Problem_3: Algorithm
+--------------------------------------------------------------------------------
 
