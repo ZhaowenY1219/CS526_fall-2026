@@ -189,15 +189,39 @@ step3: extract the current digit and distribute the values
 for example, when k = 0, the extracted digit is the ones digit. When k = 1, it is  the tens digit. when k = 2, it is the hundreds digit
 
 step4: collect the buckets in increasing order
-
 1. create an empty list to store the values after the current digit pass
 2. visit the buckets in increasing order, from Bucket 0 to Bucket 9
 3. append all values from each bucket to the result list, preserving their original order within that bucket
 4. replace the current list with the newly collected list
 
- This process sorts the current list by the digit at the selected position while preserving the relative order of values with the same digit
+This process sorts the current list by the digit at the selected position while preserving the relative order of values with the same digit
 
+step5: repeat for the remaining digit positions
+1. increase the digit position index k by 1
+2. if more digit positions remain, create ten new empty buckets
+3. repeat the digit extraction, distribution, and collection processes using the current list produced by the previous pass
+4. continue from the ones digit toward the tens, hundreds, and higher digit positions
+5. stop after all digit positions of the previous pass as its input value hanve been processed
 
+each pass uses the result of the previous pass as its input rather than returning to the original list
+
+step6: return the sorted result
+1. after the final pass, the current list is sorted in increasing numerical order
+2. return the completed sorted list
+3. print the sorted values after the original input values
+
+Stability: why each digit pass must be stable
+--------------------------------------------------------------------------------
+each digit pass must preserve the relative order of integers that have the sam digit at the current position
+
+the algorithm achieves stability by:
+1. examing the current list from left to right
+2. appending each integer to its corresponding bucket in the order it is encountered
+3. collectiong the buckets from Bucket 0 to Bucket 9 without changing the order of values inside each bucket
+
+each pass builds on the ordering established by the previous, less significant digit passes.
+
+for instance, 329 and 355, after processing the ten digit, 329 appears before 355 because its tens digit is smaller. When processing the hundreds digit, both integers have the same digit,3. A stable pass keeps 329 before 355, preserving the ordering established by the previous pass. without stability, the order established by earlier digit passes could be lost, resulting in an incorrectly sorted list
 
 
 
