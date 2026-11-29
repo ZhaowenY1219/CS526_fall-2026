@@ -294,6 +294,42 @@ otherwise, she rejects the new proposal. the new man remains unmatched and is ad
 
 a woman who is already matched never becomes unmatched. she only changes partners when she receives a proposal from a man she prefers more than her current partner
 
+step5: repeat until no unmathced men remain
+
+continue selecting unmatched men and processing their proposals until the 'free_men' stack is empty
+
+each man proposes to women in his preference order and never proposes to the same woman twice. since there are equal numbers of men and women and evry person ranks all members of the opposite group, the algorithm finishes with a perfect matching in which everyone has exactly one partner
+
+step6:output the final matching
+
+print the original input first. then print the final matching, one couple per line, in the form:
+<man> <woman>
+
+iterate through the wmen in the same order in which thwy appear in the  input file, for each woman, use' woman_partner' to find and print her matched man.
+
+why the final matching is stable
+
+a matching is stabke if there is no blockong pair: an unmatched man and woman who would both prefer each other over their current partners
+
+suppose a bloking pair(M,W) exists in the final matching. this means that M prefers W to his final partner.
+
+because each man proposes to women in order from most prefered to least preferred, M must have proposed to W before proposing to his final partner.
+
+therefore, W must have rejected M, either immediately or later when she accepted a proposal from a man she preferred more.
+
+after accepting a proposal, a woman never becomes unmatched and only changes partners when she receives a proposal from someone she prefers more. therefore, her final partner must be ranked higher than M on her preference list.
+
+this contracdicts the assumption that W prefers M to her final partner
+
+therefore, no blocking pair can exist, and the final matching produced by the gale-shapley algorithm is stable
+
+
+--------------------------------------------------------------------------------
+Problem_3: How to run
+--------------------------------------------------------------------------------
+
+
+
 
 
 
