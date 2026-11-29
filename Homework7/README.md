@@ -165,6 +165,10 @@ Problem_2: Introduction
 --------------------------------------------------------------------------------
 Problem_2: Algorithm
 --------------------------------------------------------------------------------
+
+Radix choice:
+use Base 10, which requires ten buckets representing the decimal digits from 0 to 9
+
 step1: determine the number of digit passes
 1. check whether the input list is empty. if it is empty, return an empty sorted list.
 2. find the maximum value in the input list
