@@ -79,22 +79,17 @@ def read_input_file(filename):
         women.append(woman)
         women_preferences[woman] = preferences
 
-    # Every person's name must be unique across both groups.
-    all_people = men + women
+    # Check that men's names are unique within the men's group.
+if len(set(men)) != n:
+    raise ValueError(
+        "a man's name appears more than once"
+    )
 
-    if len(set(all_people)) != 2 * n:
-        seen = set()
-        duplicate_name = None
-
-        for name in all_people:
-            if name in seen:
-                duplicate_name = name
-                break
-            seen.add(name)
-
-        raise ValueError(
-            f"the person name '{duplicate_name}' appears more than once"
-        )
+# Check that women's names are unique within the women's group.
+if len(set(women)) != n:
+    raise ValueError(
+        "a woman's name appears more than once"
+    )
 
     men_set = set(men)
     women_set = set(women)
