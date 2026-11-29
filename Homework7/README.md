@@ -3,10 +3,6 @@ README.md - Homework_7
 ================================================================================
 
 --------------------------------------------------------------------------------
-Problem_1
---------------------------------------------------------------------------------
-
---------------------------------------------------------------------------------
 Problem_1: Introduction
 --------------------------------------------------------------------------------
 
@@ -136,6 +132,71 @@ step5: repeat until the entire list is sorted
 4. when i reaches the end of the list, the entire list is sorted in increasing order
 
 *The program shifts elements only when they are strictly greater than the key. Equal elements are not moved past one another, so insertion sort is stable.
+
+
+--------------------------------------------------------------------------------
+Problem_1: How to run
+--------------------------------------------------------------------------------
+
+merge sort
+--------------------------------------------------------------------------------
+python3 Homework7/Problem1/merge_sort.py Homework7/Problem1/Inputs/small.txt
+python3 Homework7/Problem1/merge_sort.py Homework7/Problem1/Inputs/medium.txt
+python3 Homework7/Problem1/merge_sort.py Homework7/Problem1/Inputs/large.txt
+
+quick sort
+--------------------------------------------------------------------------------
+python3 Homework7/Problem1/quick_sort.py Homework7/Problem1/Inputs/small.txt
+python3 Homework7/Problem1/quick_sort.py Homework7/Problem1/Inputs/medium.txt
+python3 Homework7/Problem1/quick_sort.py Homework7/Problem1/Inputs/large.txt
+
+insertion sort
+--------------------------------------------------------------------------------
+python3 Homework7/Problem1/insertion_sort.py Homework7/Problem1/Inputs/small.txt
+python3 Homework7/Problem1/insertion_sort.py Homework7/Problem1/Inputs/medium.txt
+python3 Homework7/Problem1/insertion_sort.py Homework7/Problem1/Inputs/large.txt
+
+
+--------------------------------------------------------------------------------
+Problem_2: Introduction
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+Problem_2: Algorithm
+--------------------------------------------------------------------------------
+step1: determine the number of digit passes
+1. check whether the input list is empty. if it is empty, return an empty sorted list.
+2. find the maximum value in the input list
+3. determine the number of decimal digits in the maximum value. this determines the total number of digits passes required
+
+The number of digit passes is determined by the largest input value becauuse all smaller values can be treated as having leading zeros
+for instance, if the input contains 7,42 and 9001, treat them as 0007,0042 and 9001 for the purpose of digit processing. four passes are required: ones,tens hundreds, and thousands
+
+step2: initialize the digits pass
+1. start with the original input list as the current list to be processed
+2. set the digit position index k = 0, representing the ones digit
+3. prepare ten empty buckets, form Bucket 0 to Bucket 9, for the current digit pass.
+4. each bucket stores the integers whose current digit matches the bucket number.
+
+step3: extract the current digit and distribute the values
+1. examine each integer in the current list from left to right, preserving its existing order.
+2. extract the digit at the current position using: "digit = (value // (10 ** k)) % 10
+3. use the extracted digit to determine the corresponding bucket
+4. append the entire integer to that bucket: buckets[digit].append(value)
+5. continue until every integer in the current list has been palced into one of the ten buckets
+
+for example, when k = 0, the extracted digit is the ones digit. When k = 1, it is  the tens digit. when k = 2, it is the hundreds digit
+
+step4: collect the buckets in increasing order
+
+1. create an empty list to store the values after the current digit pass
+2. visit the buckets in increasing order, from Bucket 0 to Bucket 9
+3. append all values from each bucket to the result list, preserving their original order within that bucket
+4. replace the current list with the newly collected list
+
+ This process sorts the current list by the digit at the selected position while preserving the relative order of values with the same digit
+
 
 
 
