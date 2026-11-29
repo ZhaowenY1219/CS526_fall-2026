@@ -270,6 +270,33 @@ use a Python list  as a stack to store men who are currently unmatched. use 'app
 
 Algorithm
 --------------------------------------------------------------------------------
+step1: initialize the matching
+
+start with every man and every woman unmatched. initialize 'man_partner' and 'woman_partner' with 'None' for every person. set each man's next proposal position to 0, and place all men into the 'free_men' stack
+
+step2:select an unmatched man and make a proposal
+while the 'free_men' stack is not empty,remove one unmatched man from the stack
+
+use his next proposal position to find the highest-ranked woman on his preference list whom he has not proposed to yet. increase his next proposal position immediately after selecting her, so he will not propose to her again
+
+step3: handle a proposal to an unmatched woman
+if the woman has no current partner, she accepts the proposal
+
+update'man_partner' and 'woman_partner' to record their engagement. the man is no longer unmatched and does not need to be added back to this stack
+
+step4: Handle a proposal to an already matched woman
+
+if the woman already has a partner, use her ranking table to compare the new man with her current partner
+
+if she prefers the new man, she accepts the new proposal. her previous partner becomes unmatched and is added back to 'free_men'. update both matching dictionaries to record the new pair
+
+otherwise, she rejects the new proposal. the new man remains unmatched and is added back to 'free_men' so that he ca propose to the next woman on his preference list.
+
+a woman who is already matched never becomes unmatched. she only changes partners when she receives a proposal from a man she prefers more than her current partner
+
+
+
+
 
 
 
