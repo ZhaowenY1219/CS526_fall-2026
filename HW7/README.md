@@ -106,6 +106,37 @@ step6:complete the sorting process
 
 the partition comparison uses "<=", so values equal to the pivot are palced in the left partition. This allows repeated values to be handled correctly.
 
+Part3:Insertion Sort
+--------------------------------------------------------------------------------
+step1 : initialize the sorted portion
+1. treat the first element of the list as an initially sorted portion
+2. start processing from index i=1
+3. at the beginning of the each iteration, the portion 'a[0:i-1]' must contain the original first i elements in sorted order
+
+step2: select the next key
+1. select the current element as the key: 'key = a[i]'
+2. set the comparison index to the element immediately before the key: j = i-1
+3. the key will be inserted into its correct position within the already sorted portion
+
+step3: compare the key with the sorted portion
+1. compare 'a[j]' with the key while 'j >= 0 and a[j] > key'
+2. if a[j] is greater than the key, move that element one position to the right: a[j+1] = a[j]
+3. decrease j by 1 to examine the previous element
+4. continue shifting larger elements to the right until a value less than or equal to the key is found,or j moves before the beginning of the list 
+
+step4: insert the key into the correct position
+1. after the shifting process stops, the position j+1 is the correct insertion position
+2. place the key into the available position: 'a[j+1] = key'
+3. the sorted portion now contains one more element and remains in increasing order
+
+step5: repeat until the entire list is sorted
+1. increase i by 1 and select the next element as the key
+2. repeat the comparison, shifting , and insertion process
+3. continue until every element has been inserted into the sorted portion
+4. when i reaches the end of the list, the entire list is sorted in increasing order
+
+*The program shifts elements only when they are strictly greater than the key. Equal elements are not moved past one another, so insertion sort is stable.
+
 
 
 
