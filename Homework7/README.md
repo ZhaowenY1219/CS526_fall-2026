@@ -263,6 +263,7 @@ use two dictionaries to keep track of the current matching:
 'woman_partner' maps each woman to her current partner, or 'None' she is unmatched
 
 updating both dictionaries keeps the matching consistent and ensures that no person is assigned to more than one partner
+the men's and the women's names are stored in separate dictionaries. therefore, the same name can appears once ineach group without cuasing a conflict. Names must still be unique within each group
 
 5. unmatched men('free_men')
 
