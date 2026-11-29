@@ -244,3 +244,49 @@ Problem_3: Introduction
 Problem_3: Algorithm
 --------------------------------------------------------------------------------
 
+data structures used
+--------------------------------------------------------------------------------
+the gale-shapely algorithm uses the following data structures:
+1. Men's preference lists ('men_preferences')
+use a dictionary to store each man's preference list. The man's name is the key, and the value is a list of women's names ordered from most preferred to least preferred.
+
+2. Women's Ranking tables(' women_rank')
+use a dictionary of dictionaries to store each woman's ranking of all men. for each woman, the ranking table maps a man's name to his position on her preference list. A smaller position means that she prefers that man more.
+these ranking tables are built before the main loop. thay allow the program to compare two men's rankings in constant time without searching through a preference list
+
+3. next proposal positions('next_proposal')
+use a dictionary to store the next position in each man's preference list. this position identifies the next woman he has not proposed yet. the position increases after every proposal, ensuring that a man never proposes to the same woman twice
+
+4. current matches('man_partner' and 'woman_partner')
+use two dictionaries to keep track of the current matching:
+'man_partner' maps each man to his current partner, or 'None' if he is unmatched
+'woman_partner' maps each woman to her current partner, or 'None' she is unmatched
+
+updating both dictionaries keeps the matching consistent and ensures that no person is assigned to more than one partner
+
+5. unmatched men('free_men')
+
+use a Python list  as a stack to store men who are currently unmatched. use 'append()' to add a man and 'pop()' to remove the next man to propose. both operations take constant time when used at the end of the list
+
+Algorithm
+--------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   
+
+
+
