@@ -255,10 +255,7 @@ Base 10: uses ten separate buckets, correspoding to digit values 0 through 9, to
 
 Each digit pass is stable as the program scans the current list from left to right and appends values to their corresponding buckets. The buckets are then collected in digit order while preserving the order of elements within each bucket.
 
-Different digit lengths:
-
-
-
+Different digit lengths: Integer with fewer digits are handled as if they had leading zeros. This allows numbers with different numbers of digits to be processed consistently
 
 --------------------------------------------------------------------------------
 Problem_2: How to run
@@ -271,13 +268,19 @@ python3 Homework7/problem2/radix_sort.py Homework7/problem2/Inputs/large.txt
 --------------------------------------------------------------------------------
 Problem_3: Introduction
 --------------------------------------------------------------------------------
+This problem implements the Gale-Shapley algorithm to solve the Stable Matching problem using a men-proposing approach.
 
+The program matches n men with n women based on their preference lists. Each man ranks all women in order of preference, and each woman ranks all men in the same way.
+
+The algorithm uses deferred acceptance: men propose to women in their preference order, while women accept or reject proposals based on their own rankings. The process continues until every participant has exactly one partner and the resulting matching is stable.
+
+The program reads the preference lists from an input file specified through a command-line argument. It prints the original input followed by the final matching, with couples listed in the same order that the women appear in the input file.
 
 --------------------------------------------------------------------------------
 Problem_3: Algorithm
 --------------------------------------------------------------------------------
 
-data structures used
+Data Structures Used
 --------------------------------------------------------------------------------
 the gale-shapely algorithm uses the following data structures:
 1. Men's preference lists ('men_preferences')
@@ -357,12 +360,33 @@ this contracdicts the assumption that W prefers M to her final partner
 
 therefore, no blocking pair can exist, and the final matching produced by the gale-shapley algorithm is stable
 
+--------------------------------------------------------------------------------
+Problem_3: Interesting Aspects
+--------------------------------------------------------------------------------
+
+Men-Proposing Gale-Shapley Algorithm: Men propose to women in order from most preferred to least preferred. A man never proposes to the same woman more than once.
+
+Deferred Acceptance: A woman accepts a proposal if she is currently unmatched. If she already has a partner, she compares the new proposer with her current partner and keeps the one she prefers more. A previously matched woman only trades up.
+
+Data Structures: Uses dictionaries to store men's preference lists, women's ranking tables, and current matching relationships. A separate dictionary records each man's next proposal position.
+
+Unmatched Men: Uses a Python list as a stack to keep track of unmatched men. The append() and pop() operations are used to manage the proposals.
 
 --------------------------------------------------------------------------------
 Problem_3: How to run
 --------------------------------------------------------------------------------
 
+10 men and 10 women:
+python3 Homework7/problem3/stable_matching.py Homework7/problem3/Inputs/marraige_ten.txt
 
+100 men and 100 women:
+python3 Homework7/problem3/stable_matching.py Homework7/problem3/Inputs/marriage_hundred.txt > /tmp/marriage_hundred_output.txt
+
+1000 men and 1000 women:
+python3 Homework7/problem3/stable_matching.py Homework7/problem3/Inputs/marraige_thousand.txt > /tmp/marraige_thousand_output.txt
+
+Invalid Input Test:
+python3 Homework7/problem3/stable_matching.py Homework7/problem3/Inputs/badInput.txt
 
 
 
