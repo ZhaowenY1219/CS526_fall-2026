@@ -5,7 +5,11 @@ README.md - Homework_7
 --------------------------------------------------------------------------------
 Problem_1: Introduction
 --------------------------------------------------------------------------------
+This problem implements 3 comparison - based soritng algorithms: merge sort, quick sort, and insertion sort. each algorithm is implemented in a separate Python program.
 
+The program read integer values from an input file specified through a command - line argument and arrange the values in increasing order. Each program prints the original input followed by the sorted result.
+
+The test data include negative integers and repeated values.
 
 --------------------------------------------------------------------------------
 Problem_1: Algorithm
@@ -133,24 +137,33 @@ step5: repeat until the entire list is sorted
 
 *The program shifts elements only when they are strictly greater than the key. Equal elements are not moved past one another, so insertion sort is stable.
 
+--------------------------------------------------------------------------------
+Problem_1: Interesting Aspects
+--------------------------------------------------------------------------------
+Merge Sort: Implements the divide-and-conquer approach by recursively dividing the list into smaller sublists and merging the sorted sublists. The merging process preserve the relative order of equal elements.
+
+Quick sort:uses the last element of the current subarrays as the pivot and applies the Lomuto partition scheme. Elements less than or equal to the pivot are placed on the left, while larger elements are placed on the right
+
+Insertion Sort: Maintains a sorted portion of the list and inserts each new element into its correct position by shifting larger elements to the right
+
 
 --------------------------------------------------------------------------------
 Problem_1: How to run
 --------------------------------------------------------------------------------
 
-merge sort
+Merge Sort
 --------------------------------------------------------------------------------
 python3 Homework7/Problem1/merge_sort.py Homework7/Problem1/Inputs/small.txt
 python3 Homework7/Problem1/merge_sort.py Homework7/Problem1/Inputs/medium.txt
 python3 Homework7/Problem1/merge_sort.py Homework7/Problem1/Inputs/large.txt
 
-quick sort
+Quick Sort
 --------------------------------------------------------------------------------
 python3 Homework7/Problem1/quick_sort.py Homework7/Problem1/Inputs/small.txt
 python3 Homework7/Problem1/quick_sort.py Homework7/Problem1/Inputs/medium.txt
 python3 Homework7/Problem1/quick_sort.py Homework7/Problem1/Inputs/large.txt
 
-insertion sort
+Insertion Sort
 --------------------------------------------------------------------------------
 python3 Homework7/Problem1/insertion_sort.py Homework7/Problem1/Inputs/small.txt
 python3 Homework7/Problem1/insertion_sort.py Homework7/Problem1/Inputs/medium.txt
@@ -158,9 +171,13 @@ python3 Homework7/Problem1/insertion_sort.py Homework7/Problem1/Inputs/large.txt
 
 
 --------------------------------------------------------------------------------
-Problem_2: Introduction
+Problem_2_Radix_Sort: Introduction
 --------------------------------------------------------------------------------
+This problem implements Radix Sort to arrange non-negative integers in increasing order.
 
+The program uses Base 10, with ten buckets representing the decimal digits from 0 to 9. It processes the digits from the least significant position to the most significant position, using a stable bucket-based sorting pass for each digit position
+
+The program reads non-negative integers from an input file specified through a command-line argument, prints the original input values, and then prints the sorted result.
 
 --------------------------------------------------------------------------------
 Problem_2: Algorithm
