@@ -173,6 +173,7 @@ python3 Homework7/Problem1/insertion_sort.py Homework7/Problem1/Inputs/large.txt
 --------------------------------------------------------------------------------
 Problem_2_Radix_Sort: Introduction
 --------------------------------------------------------------------------------
+
 This problem implements Radix Sort to arrange non-negative integers in increasing order.
 
 The program uses Base 10, with ten buckets representing the decimal digits from 0 to 9. It processes the digits from the least significant position to the most significant position, using a stable bucket-based sorting pass for each digit position
@@ -243,6 +244,21 @@ the algorithm achieves stability by:
 each pass builds on the ordering established by the previous, less significant digit passes.
 
 for instance, 329 and 355, after processing the ten digit, 329 appears before 355 because its tens digit is smaller. When processing the hundreds digit, both integers have the same digit,3. A stable pass keeps 329 before 355, preserving the ordering established by the previous pass. without stability, the order established by earlier digit passes could be lost, resulting in an incorrectly sorted list
+
+
+--------------------------------------------------------------------------------
+Problem_2: Interesting Aspects
+--------------------------------------------------------------------------------
+Radix Sort: processes integer digits from right to left, starting with the ones digit and moving toward the most significant digit
+
+Base 10: uses ten separate buckets, correspoding to digit values 0 through 9, to distribute and collect the integers during each pass.
+
+Each digit pass is stable as the program scans the current list from left to right and appends values to their corresponding buckets. The buckets are then collected in digit order while preserving the order of elements within each bucket.
+
+Different digit lengths:
+
+
+
 
 --------------------------------------------------------------------------------
 Problem_2: How to run
