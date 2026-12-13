@@ -162,6 +162,66 @@ Problem 1: How to run
 
 
 
+--------------------------------------------------------------------------------
+Problem 3: Paving the Park Trails Using Kruskal's Algorithm
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+Problem 3: Introduction 
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+Problem 3: Algorithm
+--------------------------------------------------------------------------------
+The algorithm uses Kruskal's Algorithm and a self-implemented Union-Find (Disjoint Set Union) structure to find a Minimum Spanning Tree (MST) with the lowest possible total cost.
+
+The algorithm sorts all trails by cost and considers them from the lowest cost to the highest cost. Union-Find is used to determine whether adding a trail would create a cycle. A trail is accepted only when its two endpoints belong to different groups. The algorithm stops as soon as ‘n - 1’ trails have been accepted, because all sites are then connected with no cycles.
+
+step 1: read the input and store the sites and trails
+--------------------------------------------------------------------------------
+
+1. Read the first line and store all site names. Each site represents a vertex in the graph.
+
+2. Assign a unique index to each site so that it can be used in the Union-Find structure.
+
+3. Read each remaining line as one trail containing two site names and a whole-number cost.
+
+4. Store each trail as a record containing its first endpoint, second endpoint, cost, and original input position.
+
+5. Preserve the original endpoint order and input information for every trail, because the output must print each accepted trail exactly as it appears
+   in the input.
+
+6. Treat every input trail line as a separate edge. Do not remove repeated pairs of sites, even if the same pair appears more than once with different costs or with the names in reversed order.
+
+7. Let 'n' be the number of sites and 'm' be the number of possible trails.
+
+** Explaination: Why represent the park as a weighted undirected graph? **
+
+The sites are the vertices, and the trails are the edges connecting them. Since visitors can walk along a trail in either direction, the graph is undirected. Each edge has a weight representing the cost of paving that trail. This graph representation allows the problem to be solved as a Minimum Spanning Tree problem.
+
+** Explaination: Why preserve the original trail information? **
+
+The problem requires accepted trails to be printed in the order Kruskal's Algorithm accepts them, with each trail written exactly as it appears in the input. Therefore, the algorithm must retain the original endpoint order and cost of every trail instead of reconstructing the output from the sorted graph.
+
+
+Step 2: Sort all trails by cost
+--------------------------------------------------------------------------------
+
+1. Sort all trail records in ascending order of cost, from the lowest cost to the highest cost
+
+2. Do not combine or remove trails that connect the same pair of sites. Each trail must be considered according to its cost and its original input position
+
+** Explaination: Why sort the trails by cost? **
+
+It considers the cheapest available trail first and accepts it if adding it connects two different groups without creating a cycle.
+Sorting the trails in ascending order ensures that the algorithm always considers lower-cost trails before higher-cost trails.
+
+** Explaination: Why preserve input order when costs are equal?
+The problem explicitly requires trails with equal costs to be considered in their original input order.
+
+
 
 
 
