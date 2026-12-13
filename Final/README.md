@@ -112,7 +112,7 @@ If multiple cells have the same maximum altitude, initialize all of them to 0, a
 
 A value of -1 indicates that a cell has not yet been reached by any valid descending path from a highest-altitude starting cell. This allows the algorithm to distinguish reachable cells from cells that cannot be part of a valid ski path starting at the highest altitude.
 
-step5: Process the cells in topological order and update the DP table
+step 5: Process the cells in topological order and update the DP table
 --------------------------------------------------------------------------------
 
 1. Starting from the highest vertex, traverse the topological order obtained in Step 3.
@@ -142,7 +142,13 @@ When a cell is processed, all of its possible higher-altitude predecessors have 
 
 By examining every legal downhill move and keeping the maximum value, the algorithm considers all possible paths from the highest-altitude starting cells and records the longest path found for each reachable cell.
 
+step 6: Dtermine and output the final answer
 
+1. After all cells in the topological order have been processed, examine the DP table and find the maximum value in the entire DP table.
+
+2. This maximum value represents the greatest number of moves in any valid descending ski path starting from a highest-altitude cell.
+
+3. Print this value as a single line.
 
 
 
