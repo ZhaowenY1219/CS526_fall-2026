@@ -143,14 +143,21 @@ When a cell is processed, all of its possible higher-altitude predecessors have 
 By examining every legal downhill move and keeping the maximum value, the algorithm considers all possible paths from the highest-altitude starting cells and records the longest path found for each reachable cell.
 
 step 6: Dtermine and output the final answer
-
+--------------------------------------------------------------------------------
 1. After all cells in the topological order have been processed, examine the DP table and find the maximum value in the entire DP table.
 
 2. This maximum value represents the greatest number of moves in any valid descending ski path starting from a highest-altitude cell.
 
 3. Print this value as a single line.
 
+--------------------------------------------------------------------------------
+Problem 1: interesting aspects
+--------------------------------------------------------------------------------
 
+
+--------------------------------------------------------------------------------
+Problem 1: How to run
+--------------------------------------------------------------------------------
 
 
 
