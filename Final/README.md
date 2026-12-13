@@ -162,6 +162,132 @@ Problem 1: How to run
 
 
 
+
+--------------------------------------------------------------------------------
+Problem 2: Introduction 
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+Problem 2: Algorithm
+--------------------------------------------------------------------------------
+The algorithm uses a Priority Queue implemented as a Max Heap to determine whether all cracks can be repaired before the floodwater reaches the threshold. The main idea is to repair the currently largest unfixed crack at each time unit. Instead of repeatedly calculating the growing size of every crack, the algorithm assigns each crack a fixed priority based on its initial size and arrival time. A Max Heap stores the unfixed cracks so that the crack with the highest priority can be selected efficiently.
+
+
+The algorithm also maintains the number of remaining cracks and the sum of their priorities. These values allow the total water flow from all unfixed cracks to be calculated in constant time. When no cracks are waiting to be repaired, the simulation skips directly to the next arrival time and accounts for the water drained during the empty time units.
+
+step1: read the input and initialize the simulation
+
+1. read the number of cracks 'n', the fllod threshold 'threshold', and the drainage amount 'drain'.
+2. read the 'n'crack records. each record contains:
+   2.1 'arrival_time': the time unit in which the crack appears
+   2.2 'initial_size': the initial size of the crack
+3. the input records are already listed in non-decreasing order of arrival time, so they can be processed in their original order without sorting them
+4. initialize the current time to 0
+5. initialize the current floodwater level and the maximum water level to 0
+6. initialize an empty Max Heap to store the cracks that have appeared but have not yet been repaired
+
+** Explaination: Why use the given arrival order? **
+
+The problem guarantees that cracks are listed in non-decreasing order of arrival time. Therefore, the algorithm can read and process the cracks from beginning to end, adding each group of new cracks when its arrival time is reached. No additional sorting of the input records is necessary.
+
+step2: calculate a fixed priority for each crack
+--------------------------------------------------------------------------------
+
+1. let 'a[i]' be the arrival time of crack i, and let 's[i]' be its initial size
+2. a crack increases in size by 1 at the end of every time unit in which it remains unfixed
+3. at the beginning of time unit 't', the current size of an unfixed crack is: ' current_size[i] = s[i] + (t -a[i])'
+4. rearrange the expression: ' current_size[i] = t + (s[i] - a[i])'
+5. define the fixed priority of crack 'i' as: 'priority[i] = s[i] - a[i]'
+6. since all available cracks are compared at the same current time 't', the crack with the largest priority also has the largest current size
+7. store each crack in the Max Heap using its priority as the key. Retain its arrival time, initial size or input position as needed to identify the crack
+
+** Explaination: Why use a fixed priority instead of recalculating every crack's size? **
+
+At any given time 't', every unfixed crack's current size includes the same additional value 't'. Therefore, comparing current sizes is equivalent to comparing their fixed priorities 's[i] - a[i]'.
+
+The relative order of the crack sizes does not change while the cracks remain unfixed. Consequently, the algorithm does not need to increase every crack's stored priority at the end of each time unit.
+
+step3: use a max heap to manage the unfixed cracks
+--------------------------------------------------------------------------------
+
+1. when a crack appears at the beginning of its arrival time, claculate its priority and insert it into the Max Heap
+2. manintain two additional values:
+   2.1 'remaining_count': the number of cracks currently in the heap
+   2.2 'priority_sum': the sum of the priorities of all cracks currently in the heap
+3. whenever a new crack is inserted:
+   3.1 increase 'remaining_count' by 1
+   3.2 add its priority to ' priority_sum'
+4. The root of the Max Heap always contains a crack with the largest priority
+5. If multiple cracks have the same priority, their current sizes are equal at the same time. Either one can be repaired without changing the total remaining flow. the algorithm may use input order to break ties consistently
+
+** Explaination: why use a Max Heap
+
+The algorithm must repeatedly select the available crack with the largest current size. A Max Heap keeps the largest priority at its root, allowing the algorithm to identify and remove the next crack to repair without scanning every unfixed crack.
+
+The heap supports inserting a new crack and extracting the maximum-priority crack efficiently.
+
+step4: repair one crack in each time unit
+--------------------------------------------------------------------------------
+
+at the beginning of each time unit 't', follow the order specified by the problem:
+1. insert all new cracks that appear at time 't' into the Max Heap
+2. if the heap is not empty, extract the crack eith the maximum priority. This represents repairing that crack during the current time unit
+3. remove its priority from 'priority_sum'
+4. decrease 'remaining_count' by 1
+5. the extracted crack is no longer included in the total water flow for this time unit
+
+** Explaination: which crack should be repaired first, and why?
+
+The algorithm repairs the currently largest unfixed crack. To justify this choice, consider two available cracks, A and B, where A is currently larger than B. Suppose a repair schedule repairs B first and repairs A at a later time
+
+The two repair times can be exchanged: repair A first and B later instead. Both cracks were already available at the first repair time, so the exchanged schedule is valid. Because both cracks increase in size by the same amount during each time unit, B remains no longer than A while both are unfixed. Therefore, keeping B instead of A during the time between the two repair operations produces no greater water flow.
+
+After second repair time, both cracks have been repaired in either schedule, so the other cracks are unaffected. Thus, exchanging the two repair operations can not increase the water level at ant time. Repeating this exchange supports the rul of repairing the largest available crack first.
+
+Since the water level is updated using the previous water level, the total incoming flow, and the fixed drainage amount, a schedule with no greater incoming flow at every time unit can not produce a higher water level.
+
+step5: calculate the total flow without updating evey crack's size
+--------------------------------------------------------------------------------
+
+After repairing one crack, calculate the total size of all remaining unfixed cracks. 
+
+For an unfixed crack 'i' at time 't': ' current_size[i] = t + priority[i]
+
+If 'remaining_count' is the number of unfixed cracks and ' priority_sum' is the sum of their prioritues, the total incoming water from all remaining cracks is : 'total_flow = remaining_count * t + priority_sum'
+
+1. Use this formula to calculate the total flow in constant time.
+2. Do not loop through all unfixed cracks to update their sizes.
+3. At the end of the time unit, the remaining cracks increase in size by 1. This increase is automatically reflected when the next time unit is used in the formula.
+
+** Explaination: why dose this optimization work?
+
+Every remaining crack grows at exactly the same rate. Instead of updating every crack individually, the algorithm represents the total flow using the number of remaining cracks and the sum of their fixed priorities. When time increases from 't' to 't + 1', the expression 'remaining_count * t + priority_sum' automatically increases by 'remaining_count', which accounts for the growth of every remaining crack. This avoids repeatedly modifying all entries in the heap.
+
+step6: update the floodwater level and check the threshold
+--------------------------------------------------------------------------------
+1. calculate the new water level after adding the total flow from the remaining cracks and subtracting the drainiage amount
+2. the water level can not be negative, so use: 'water = max(0, water + total_flow - drain)'
+3. update the historical maxinmum water level: ' max_water = max(max_water, water)'
+4. if the new water level is greater than or equal to the threshold, flooding occurs immediately
+5. in that case, stop the simulation and output:
+   5.1 'FLOOD'
+   5.2 the current time unit
+   5.3 the current water level
+
+** Explaination: why check the threshold after every time unit?
+
+The problem states that flooding occurs as soon as the water level equals or exceeds the threshold during the water adjustment step. Therefore, the algorithm must check the threshold immediately after calculating the new water level and before moving to the next time unit.
+
+step7: skip time units when no unfixed cracks are present
+--------------------------------------------------------------------------------
+
+
+
+
+
+
+
 --------------------------------------------------------------------------------
 Problem 3: Paving the Park Trails Using Kruskal's Algorithm
 --------------------------------------------------------------------------------
