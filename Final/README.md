@@ -221,8 +221,102 @@ Sorting the trails in ascending order ensures that the algorithm always consider
 ** Explaination: Why preserve input order when costs are equal?
 The problem explicitly requires trails with equal costs to be considered in their original input order.
 
+Step 3: Initialize the union-find structure
+--------------------------------------------------------------------------------
+
+1. create a parent array and a size array for all n sites
+2. use' MAKE-SET(x)'to initialize each site as an  independent group:
+   2.1 set' parent[x] = x', meaning that each site is initially its own parent and leader
+   2.2 set'size[x] = 1', because each group initially contains one site
+3. at this point, all sites belong to separate groups
+4. initialize an empty list to store the accepted trails and set the total cost to 0
 
 
+** Explaination: how dose union-find work? **
+--------------------------------------------------------------------------------
+Union-Find is a data structure that maintains disjoint groups of connected sites. Each group has a representative, also called its root or leader. Every site stores a parent pointer that eventually leads to the representative of its group
+
+It supports three main operations:
+
+'MAKE-SET(x)': Create a new group containing only site x. Initially, x is its own leader
+
+'FIND(x)': Follow the parent links until reaching the root of the group. The root identifies which group contains site x
+
+'UNION(a, b)': Find the roots of the two sites. If the roots are different, merge their groups by connecting one root to the other
+
+** Explaination: why use union-find ? **
+--------------------------------------------------------------------------------
+As trails are accepted, separate groups of sites gradually merge into larger connected groups. Union-Find makes it possible to determine efficiently whether two sites are already connected, even when they are connected indirectly through several previously accepted trails.
+
+
+step 4: Scan the sorted trails and use Union-FIND to detect cycles
+--------------------------------------------------------------------------------
+
+1. Examine the sorted trails one at a time, starting with the lowest-cost trail
+
+2. For each trail (u, v, cost), use 'FIND(u)' and 'FIND(v)' to obtain the representatives of its two endpoint groups
+
+3. Compare the two representatives
+
+
+Case 1: The representatives are different
+
+1. The two endpoints belong to different groups
+2. Accept the trail because it connects two previously separate groups without creating a cycle
+3. Add the original trail record to the accepted-trail list
+4. Add its cost to the total cost
+5. Call UNION(u, v) to merge the two groups
+
+
+Case 2: The representatives are the same.
+
+1. The two endpoints already belong to the same group
+2. This means there is already a path connecting them through previously accepted trails
+3. Reject the current trail because accepting it would create a cycle
+4. Do not change the accepted-trail list or the total cost
+
+** Explaination: Why does comparing the representatives detect a cycle? **
+
+1. If two endpoints have the same representative, they are already connected through the accepted trails. Adding another edge between them would create a cycle.
+
+2. If their representatives are different, they are in separate groups. Connecting them joins two components and does not create a cycle.
+
+3. The Union-Find parent links are only used to maintain group membership. 
+
+
+** Explaination: Why use Union by Size and Path Compression? **
+
+To make the Union-Find operations more efficient:
+
+Union by Size: When merging two groups, attach the root of the smaller group to the root of the larger group. Update the size of the new group.
+
+Path Compression: During FIND(x), make the visited nodes point directly to the root. This shortens future searches through the parent structure.
+
+
+step5: stop when all sites are connected
+
+1. After each accepted trail, check the number of accepted trails
+
+2. Stop immediately when the number of accepted trails reaches n - 1
+
+3. At this point, all n sites are connected, and the accepted trails form a spanning tree with no cycles
+
+4. Do not examine any remaining trails after this condition is reached
+
+
+** Explaination: Why stop after accepting n - 1 trails? **
+
+A spanning tree with n vertices always contains exactly n - 1 edges. Since every accepted trail connects two different groups, accepting a trail never creates a cycle. Each accepted trail reduces the number of separate groups by one. Initially there are n groups. After accepting n - 1 trails, only one group remains, meaning all sites are connected.
+
+step6: handle special cases and output the result
+
+1. If there is only one site, no trail is necessary. Print 'Trails' to pave: followed by 'Total cost: 0'.
+
+2. If all possible trails have been examined and fewer than n - 1 trails have been accepted, the graph cannot connect all sites. Print 'Cannot connect all sites'.
+
+3. Otherwise, print 'Trails to pave': followed by all accepted trails in the order they were accepted. Each trail must retain its original endpoint order and cost from the input.
+
+Finally, print 'Total cost': followed by the sum of the costs of all accepted trails.
 
 
 
