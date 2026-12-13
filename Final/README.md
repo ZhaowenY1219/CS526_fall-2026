@@ -282,11 +282,43 @@ The problem states that flooding occurs as soon as the water level equals or exc
 step7: skip time units when no unfixed cracks are present
 --------------------------------------------------------------------------------
 
+1. if the Max Heap becomes empty but some cracks have not yet appeared, find the  arrival time of the next crack
+2. during the time units before that arrival, there are no unfixed cracks and no incoming water from cracks
+3. water continues to drain during these empty time units
+4. instead of simulating each empty time unit separately, calculate the time gap: 'gap = next_arrival_time - current_time'
+5. update the water level directly: 'water = max(0, water - drain * gap)'
+6. set the current time to the next crack's arrival time and continue the simulation
 
+** Explaination: why skip empty time units
 
+When no unfixed cracks are present, the only change in the water level is drainage. The water level can only decrease or remain at zero, so it cannot cause a new flood during this interval.
 
+Calculating the total drainage for the entire gap produces the same result as simulating each empty time unit individually, but avoids unnecessary iterations when arrival times are far apart.
 
+step 8: Determine the final result
+--------------------------------------------------------------------------------
 
+1. continue the sumulation until all cracks have appeared and the Max Heap becomes empty
+2. if the threshold was reached during any time unit, the algorithm has already stopped and reported the flooding time and water level
+3. if all cracks have been repaired and the water level never reached the theshold, output: 'SAFE'; The maximum water level recorded during the simulation
+4. The water continues to drain after all cracks are repaired, but it can not increases the historical maximum. Therefore, no additional time simulation is needed after the final crack has been fixed.
+
+ Time Optimization
+--------------------------------------------------------------------------------
+
+Let 'n' be the total number of cracks
+
+The algorithm uses the following optimizations to handle large input files efficently:
+
+1. Priority Queue / Max Heap: each crack is inserted into the heap once and extracted once. Each insertion and extraction requires 'o(log n)' time
+2. Fixed Priorities: the priority ' initial_size - arrival_time' never changes. The algorithm dose not update every crack's size after each time unit
+3. Aggregate Flow Calculation: the total incoming flow is calculated using 'remaining_count * current_time + priority_sum', which requires 'o(1)' time instead of scanning all unfixed cracks
+4. Event-Driven Simulation: when the heap is empty, the algorithm jumps directly to the next arrival time and calculates the total drainage for the skipped interval in one operation
+5. Already Sorted Arrivals: Since the input is given in non-deceasing arrival-time order, no additional sorting of crack records is necessary
+
+Each crack is inserted and extracted at most once. The number of time units processed while the heap is non-empty is therefore at most 'n', because one crack is repaired in each such time unit. Empty intervals are skipped in cinstant time. Therefore, the overall time complexity is: 'o(nlog n)'. 
+The Max Heap stores at most 'n' cracks, so the auxiliary space complexity is: 'o(n)' 
+ 
 
 --------------------------------------------------------------------------------
 Problem 3: Paving the Park Trails Using Kruskal's Algorithm
