@@ -171,12 +171,12 @@ Problem 2: Introduction
 --------------------------------------------------------------------------------
 Problem 2: Algorithm
 --------------------------------------------------------------------------------
-The algorithm uses a Priority Queue implemented as a Max Heap to determine whether all cracks can be repaired before the floodwater reaches the threshold. The main idea is to repair the currently largest unfixed crack at each time unit. Instead of repeatedly calculating the growing size of every crack, the algorithm assigns each crack a fixed priority based on its initial size and arrival time. A Max Heap stores the unfixed cracks so that the crack with the highest priority can be selected efficiently.
-
+The algorithm uses a self-implemented Priority Queue based on a Max Heap to determine whether all cracks can be repaired before the floodwater reaches the threshold. The main idea is to repair the currently largest unfixed crack at each time unit. Instead of repeatedly calculating the growing size of every crack, the algorithm assigns each crack a fixed priority based on its initial size and arrival time. A Max Heap stores the unfixed cracks so that the crack with the highest priority can be selected efficiently.
 
 The algorithm also maintains the number of remaining cracks and the sum of their priorities. These values allow the total water flow from all unfixed cracks to be calculated in constant time. When no cracks are waiting to be repaired, the simulation skips directly to the next arrival time and accounts for the water drained during the empty time units.
 
 step1: read the input and initialize the simulation
+--------------------------------------------------------------------------------
 
 1. read the number of cracks 'n', the fllod threshold 'threshold', and the drainage amount 'drain'.
 2. read the 'n'crack records. each record contains:
@@ -187,7 +187,7 @@ step1: read the input and initialize the simulation
 5. initialize the current floodwater level and the maximum water level to 0
 6. initialize an empty Max Heap to store the cracks that have appeared but have not yet been repaired
 
-** Explaination: Why use the given arrival order? **
+**Explaination: Why use the given arrival order?**
 
 The problem guarantees that cracks are listed in non-decreasing order of arrival time. Therefore, the algorithm can read and process the cracks from beginning to end, adding each group of new cracks when its arrival time is reached. No additional sorting of the input records is necessary.
 
@@ -196,36 +196,89 @@ step2: calculate a fixed priority for each crack
 
 1. let 'a[i]' be the arrival time of crack i, and let 's[i]' be its initial size
 2. a crack increases in size by 1 at the end of every time unit in which it remains unfixed
-3. at the beginning of time unit 't', the current size of an unfixed crack is: ' current_size[i] = s[i] + (t -a[i])'
+3. at the beginning of time unit 't', the current size of an unfixed crack is: ' current_size[i] = s[i] + (t - a[i])'
 4. rearrange the expression: ' current_size[i] = t + (s[i] - a[i])'
 5. define the fixed priority of crack 'i' as: 'priority[i] = s[i] - a[i]'
 6. since all available cracks are compared at the same current time 't', the crack with the largest priority also has the largest current size
 7. store each crack in the Max Heap using its priority as the key. Retain its arrival time, initial size or input position as needed to identify the crack
 
-** Explaination: Why use a fixed priority instead of recalculating every crack's size? **
+**Explaination: Why use a fixed priority instead of recalculating every crack's size?**
 
 At any given time 't', every unfixed crack's current size includes the same additional value 't'. Therefore, comparing current sizes is equivalent to comparing their fixed priorities 's[i] - a[i]'.
 
 The relative order of the crack sizes does not change while the cracks remain unfixed. Consequently, the algorithm does not need to increase every crack's stored priority at the end of each time unit.
 
-step3: use a max heap to manage the unfixed cracks
+step3: Implement a Priority Queue using a Max Heap
 --------------------------------------------------------------------------------
+1. Implement a Priority Queue using a Max Heap stored in an array-based complete binary tree.
 
-1. when a crack appears at the beginning of its arrival time, claculate its priority and insert it into the Max Heap
-2. manintain two additional values:
-   2.1 'remaining_count': the number of cracks currently in the heap
-   2.2 'priority_sum': the sum of the priorities of all cracks currently in the heap
-3. whenever a new crack is inserted:
-   3.1 increase 'remaining_count' by 1
-   3.2 add its priority to ' priority_sum'
-4. The root of the Max Heap always contains a crack with the largest priority
-5. If multiple cracks have the same priority, their current sizes are equal at the same time. Either one can be repaired without changing the total remaining flow. the algorithm may use input order to break ties consistently
+2.Each heap entry contains two values:
 
-** Explaination: why use a Max Heap
+2.1 'priority': the crack's fixed priority, used as the key.
 
-The algorithm must repeatedly select the available crack with the largest current size. A Max Heap keeps the largest priority at its root, allowing the algorithm to identify and remove the next crack to repair without scanning every unfixed crack.
+2.2 'input_index': the crack's original input position, used to identify the crack and to break ties consistently.
 
-The heap supports inserting a new crack and extracting the maximum-priority crack efficiently.
+3. Maintain the Max Heap property: the priority of each parent must be greater than or equal to the priorities of its children. Therefore, the root always contains a crack with the maximum priority.
+
+4. Use the following index relationships for a heap stored in a zero-based array:
+
+   4.1 Parent index: (i - 1) // 2
+
+   4.2 Left child index: 2 * i + 1
+
+   4.3 Right child index: 2 * i + 2
+
+**Insertion and Upheap Bubbling**
+
+When a new crack appears:
+
+1. Create a heap entry containing its priority and original input position.
+
+2. Insert the new entry at the end of the heap array. This preserves the complete binary tree property because the last level is filled from left to right.
+
+3. Compare the new entry with its parent.
+
+4. If the new entry has a higher priority than its parent, swap the two entries.
+
+5. Continue comparing the entry with its new parent and swapping whenever the Max Heap property is violated.
+
+6. Stop when the entry reaches the root or its parent has an equal or higher priority.
+
+**Explaination: Why use Upheap Bubbling?**
+
+Inserting a new entry at the end of the heap preserves the complete binary tree property, but the new entry may violate the Max Heap property. Upheap Bubbling restores the heap order by repeatedly comparing the new entry with its parent and moving it toward the root when necessary.
+
+Extract-Max and Downheap Bubbling
+
+When a crack needs to be repaired, remove the root entry using Extract-Max:
+
+Save the root entry, which contains the maximum-priority crack.
+
+Replace the root with the last entry in the heap.
+
+Remove the last position from the heap array.
+
+Compare the replacement entry with its left and right children.
+
+Select the child with the higher priority. If the replacement entry has a lower priority than that child, swap them.
+
+Continue comparing the replacement entry with its children at its new position, swapping with the higher-priority child whenever the Max Heap property is violated.
+
+Stop when the replacement entry has a higher or equal priority than both children, or when it reaches a leaf position.
+
+This process is called Downheap Bubbling.
+
+The saved root entry is returned as the crack selected for repair.
+
+If multiple cracks have the same priority, use their original input positions to establish a consistent order. Since their current sizes are equal at the same time, repairing either one has the same effect on the total water flow.
+
+**Explaination: Why use a Max Heap?**
+
+A Max Heap is suitable because the algorithm must repeatedly select the unfixed crack with the highest priority. The root of a Max Heap always contains the maximum key, allowing the algorithm to identify and remove the next crack to repair without searching through all unfixed cracks.
+
+**Explaination: Why use an array-based complete binary tree?**
+
+A heap is a complete binary tree. Every level is full except possibly the last level, which is filled from left to right. This structure can be represented efficiently using an array without gaps.
 
 step4: repair one crack in each time unit
 --------------------------------------------------------------------------------
@@ -237,7 +290,7 @@ at the beginning of each time unit 't', follow the order specified by the proble
 4. decrease 'remaining_count' by 1
 5. the extracted crack is no longer included in the total water flow for this time unit
 
-** Explaination: which crack should be repaired first, and why?
+**Explaination: which crack should be repaired first, and why?**
 
 The algorithm repairs the currently largest unfixed crack. To justify this choice, consider two available cracks, A and B, where A is currently larger than B. Suppose a repair schedule repairs B first and repairs A at a later time
 
@@ -252,7 +305,7 @@ step5: calculate the total flow without updating evey crack's size
 
 After repairing one crack, calculate the total size of all remaining unfixed cracks. 
 
-For an unfixed crack 'i' at time 't': ' current_size[i] = t + priority[i]
+For an unfixed crack 'i' at time 't': 'current_size[i] = t + priority[i]'
 
 If 'remaining_count' is the number of unfixed cracks and ' priority_sum' is the sum of their prioritues, the total incoming water from all remaining cracks is : 'total_flow = remaining_count * t + priority_sum'
 
@@ -260,7 +313,7 @@ If 'remaining_count' is the number of unfixed cracks and ' priority_sum' is the 
 2. Do not loop through all unfixed cracks to update their sizes.
 3. At the end of the time unit, the remaining cracks increase in size by 1. This increase is automatically reflected when the next time unit is used in the formula.
 
-** Explaination: why dose this optimization work?
+**Explaination: why dose this optimization work?**
 
 Every remaining crack grows at exactly the same rate. Instead of updating every crack individually, the algorithm represents the total flow using the number of remaining cracks and the sum of their fixed priorities. When time increases from 't' to 't + 1', the expression 'remaining_count * t + priority_sum' automatically increases by 'remaining_count', which accounts for the growth of every remaining crack. This avoids repeatedly modifying all entries in the heap.
 
@@ -275,7 +328,7 @@ step6: update the floodwater level and check the threshold
    5.2 the current time unit
    5.3 the current water level
 
-** Explaination: why check the threshold after every time unit?
+**Explaination: why check the threshold after every time unit?**
 
 The problem states that flooding occurs as soon as the water level equals or exceeds the threshold during the water adjustment step. Therefore, the algorithm must check the threshold immediately after calculating the new water level and before moving to the next time unit.
 
@@ -289,7 +342,7 @@ step7: skip time units when no unfixed cracks are present
 5. update the water level directly: 'water = max(0, water - drain * gap)'
 6. set the current time to the next crack's arrival time and continue the simulation
 
-** Explaination: why skip empty time units
+**Explaination: why skip empty time units?**
 
 When no unfixed cracks are present, the only change in the water level is drainage. The water level can only decrease or remain at zero, so it cannot cause a new flood during this interval.
 
@@ -310,16 +363,19 @@ Let 'n' be the total number of cracks
 
 The algorithm uses the following optimizations to handle large input files efficently:
 
-1. Priority Queue / Max Heap: each crack is inserted into the heap once and extracted once. Each insertion and extraction requires 'o(log n)' time
+1. Custom Priority Queue / Max Heap: The Priority Queue is implemented using an array-based Max Heap rather than a built-in heap library. Each crack is inserted once and extracted at most once. Insertion uses Upheap Bubbling, and extraction uses Downheap Bubbling. Each operation requires 'o(log n)' time.
 2. Fixed Priorities: the priority ' initial_size - arrival_time' never changes. The algorithm dose not update every crack's size after each time unit
 3. Aggregate Flow Calculation: the total incoming flow is calculated using 'remaining_count * current_time + priority_sum', which requires 'o(1)' time instead of scanning all unfixed cracks
 4. Event-Driven Simulation: when the heap is empty, the algorithm jumps directly to the next arrival time and calculates the total drainage for the skipped interval in one operation
 5. Already Sorted Arrivals: Since the input is given in non-deceasing arrival-time order, no additional sorting of crack records is necessary
 
-Each crack is inserted and extracted at most once. The number of time units processed while the heap is non-empty is therefore at most 'n', because one crack is repaired in each such time unit. Empty intervals are skipped in cinstant time. Therefore, the overall time complexity is: 'o(nlog n)'. 
-The Max Heap stores at most 'n' cracks, so the auxiliary space complexity is: 'o(n)' 
- 
+Each crack is inserted and extracted at most once. The number of time units processed while the heap is non-empty is therefore at most 'n', because one crack is repaired in each such time unit. Empty intervals are skipped in constant time.
 
+Therefore, the overall time complexity is: 'o(n log n)'. The Max Heap and the input records require 'o(n)' auxiliary space.
+
+
+
+ 
 --------------------------------------------------------------------------------
 Problem 3: Paving the Park Trails Using Kruskal's Algorithm
 --------------------------------------------------------------------------------
