@@ -159,7 +159,59 @@ Problem 1: interesting aspects
 Problem 1: How to run
 --------------------------------------------------------------------------------
 
+Run the program from the `Final` directory using Python 3. The input files are located in the `Input/skiInput/` directory.
 
+The following commands run the program on all eight supplied test files:
+
+**Test 1**
+```bash
+python3 ski.py < Input/skiInput/ski_input1.txt
+```
+Expected output: `9`
+
+**Test 2**
+```bash
+python3 ski.py < Input/skiInput/ski_input2.txt
+```
+Expected output: `10`
+
+**Test 3**
+```bash
+python3 ski.py < Input/skiInput/ski_input3.txt
+```
+Expected output: `273`
+
+**Test 4**
+```bash
+python3 ski.py < Input/skiInput/ski_input4.txt
+```
+Expected output: `0`
+
+**Test 5**
+```bash
+python3 ski.py < Input/skiInput/ski_input5.txt
+```
+Expected output: `0`
+
+**Test 6**
+```bash
+python3 ski.py < Input/skiInput/ski_input6.txt
+```
+Expected output: `35`
+
+**Test 7**
+```bash
+python3 ski.py < Input/skiInput/ski_input7.txt
+```
+Expected output: `5`
+
+**Test 8**
+```bash
+python3 ski.py < Input/skiInput/ski_input8.txt
+```
+Expected output: `761`
+
+All eight supplied test files were executed successfully, and the program produced the expected results.
 
 
 
