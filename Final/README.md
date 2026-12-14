@@ -2,15 +2,8 @@
 README.md - Final
 ================================================================================
 
-
-
 --------------------------------------------------------------------------------
 Problem 1: Introduction 
---------------------------------------------------------------------------------
-
-
---------------------------------------------------------------------------------
-Problem 1: Algorithm
 --------------------------------------------------------------------------------
 Main Idea:
 
@@ -18,6 +11,10 @@ Main Idea:
 2.The mountain is represented as a directed graph in which each cell is a vertex and each legal downhill move is a directed edge.
 3.The cells are then arranged in descending order of altitude. 
 4.Dynamic Programming is used to record the maximum number of moves from a highest-altitude starting cell to each reachable cell.
+
+--------------------------------------------------------------------------------
+Problem 1: Algorithm
+--------------------------------------------------------------------------------
 
 step 1: read the input and identify the highest altitude
 --------------------------------------------------------------------------------
@@ -27,7 +24,7 @@ step 1: read the input and identify the highest altitude
 3. a cell containing the maximum altitude is a valid starting cell for the ski run
 4. if multiple cells have the same maximum altitude, treat each of them as a possible starting cell
 
-Expalnation: why identify the highest altitude first?
+**Expalnation: why identify the highest altitude first?**
 
 The skier starts from a highest-altitude cell and can only move to cells with strictly lower altitudes
 Identifying the maximum altitude establishes the valide starting point
@@ -40,11 +37,11 @@ step2: represent the mountain as a directed graph
 4. Each directed edge represents one legal downhill move. A horizontal, vertical, or diagonal move each counts as one step.
 5. An edge is not created when a neighboring cell has an equal or higher altitude
 
-Expalnation: use a directed graph
+**Expalnation: use a directed graph**
 
 The skier can only move from the higher altitude cell to the lower altitude cell. Therefore, each connection has a specific direction, from higher cell to the lower cell.
 
-Expalnation: why is this a Directed Acyclic Graph?
+**Expalnation: why is this a Directed Acyclic Graph?**
 
 Every directed edge leads to a strictly lower altitude. Therefore, it is impossible to return to a previously visited cell. 
 Consequently, the graph is a Directed Acyclic Graph as it can not contain a directed cycle. 
@@ -79,13 +76,13 @@ step3: Generate a topological order using iterative DFS
 
 9. Reverse the DONE list to obtain the topological order of the graph.
 
-Explaination: Why use DFS to generate a topological order?
+**Explaination: Why use DFS to generate a topological order?**
 
 The graph is a DAG, so a topological ordering exists. In DFS, a cell is marked DONE only after all of its valid lower-altitude neighbors have been fully explored. Therefore, a cell is added to the DONE list after all vertices reachable through its outgoing edges have been completed.
 
 Reversing the DONE list places each higher-altitude vertex before its lower-altitude neighbors. This produces a valid topological order for the graph.
 
-Explaination: Why use an explicit stack instead of recursion?
+**Explaination: Why use an explicit stack instead of recursion?**
 
 DFS naturally uses a stack to keep track of the current path. The lecture demonstrates this using the IN PROGRESS vertices. An explicit stack performs the same depth-first exploration without relying on Python's recursive call stack.
 
@@ -102,13 +99,13 @@ step4: Initialize the Dynamic Programming table
 
 4. set the DP value of every cell whose altitude equals the maximum altitude to 0
 
-* Explaination: Why initialize the starting cells to 0?
+**Explaination: Why initialize the starting cells to 0?**
 
 A path starts at a highest-altitude cell. Before making any move, the skier has traveled zero steps. Therefore, the initial DP value of each valid starting cell is 0.
 
 If multiple cells have the same maximum altitude, initialize all of them to 0, allowing the algorithm to consider every valid highest-altitude starting location.
 
-* Explaination: Why initialize the other cells to -1?
+**Explaination: Why initialize the other cells to -1?**
 
 A value of -1 indicates that a cell has not yet been reached by any valid descending path from a highest-altitude starting cell. This allows the algorithm to distinguish reachable cells from cells that cannot be part of a valid ski path starting at the highest altitude.
 
@@ -130,11 +127,11 @@ step 5: Process the cells in topological order and update the DP table
 6. if both conditions are satisfied, a legal downhill move exists from (i,j) to (x,y). Update the neighbor's DP value using:
    DP[X][Y] = max(DP[x][y], DP[i][j]+1)
    6.1 'DP[i][j]+1' represents a path that reaches the neighboring cell by taking one additional move from the current cell.
-   6.2 Use max() because the same cell may be reached through different descending paths. The DP table must retain the greatest number of moves        found so far.
+   6.2 Use max() because the same cell may be reached through different descending paths. The DP table must retain the greatest number of           moves found so far.
 
 7. continue until every cell in the topological order has been processed
 
-* Explaination: Why process the cells in topological order?
+**Explaination: Why process the cells in topological order?**
 
 Every directed edge goes from a higher-altitude cell to a lower-altitude cell. The topological order therefore places each higher-altitude predecessor before its lower-altitude neighbor.
 
@@ -151,81 +148,82 @@ step 6: Dtermine and output the final answer
 3. Print this value as a single line.
 
 --------------------------------------------------------------------------------
-Problem 1: interesting aspects
+Problem 1: Interesting Aspects
 --------------------------------------------------------------------------------
+1. Uses an iterative DFS-based topological ordering to process cells in a valid order without recursion.
 
+2. Combines topological sorting with dynamic programming to find the longest descending path starting from any cell, considering all eight neighboring directions.
 
 --------------------------------------------------------------------------------
 Problem 1: How to run
 --------------------------------------------------------------------------------
 
-Run the program from the `Final` directory using Python 3. The input files are located in the `Input/skiInput/` directory.
+Run the program from the 'Final' directory using Python 3. The input files are located in the 'Input/skiInput/' directory.
 
 The following commands run the program on all eight supplied test files:
 
 **Test 1**
-```bash
+
 python3 ski.py < Input/skiInput/ski_input1.txt
-```
 Expected output: `9`
 
 **Test 2**
-```bash
+
 python3 ski.py < Input/skiInput/ski_input2.txt
-```
+
 Expected output: `10`
 
 **Test 3**
-```bash
+
 python3 ski.py < Input/skiInput/ski_input3.txt
-```
+
 Expected output: `273`
 
 **Test 4**
-```bash
+
 python3 ski.py < Input/skiInput/ski_input4.txt
-```
+
 Expected output: `0`
 
 **Test 5**
-```bash
+
 python3 ski.py < Input/skiInput/ski_input5.txt
-```
+
 Expected output: `0`
 
 **Test 6**
-```bash
+
 python3 ski.py < Input/skiInput/ski_input6.txt
-```
-Expected output: `35`
+
+Expected output: '35'
 
 **Test 7**
-```bash
+
 python3 ski.py < Input/skiInput/ski_input7.txt
-```
-Expected output: `5`
+
+Expected output: '5'
 
 **Test 8**
-```bash
+
 python3 ski.py < Input/skiInput/ski_input8.txt
-```
-Expected output: `761`
+
+Expected output: '761'
 
 All eight supplied test files were executed successfully, and the program produced the expected results.
-
-
 
 --------------------------------------------------------------------------------
 Problem 2: Introduction 
 --------------------------------------------------------------------------------
 
+Main Idea:
+
+The algorithm uses a self-implemented Priority Queue based on a Max Heap to determine whether all cracks can be repaired before the floodwater reaches the threshold. The main idea is to repair the currently largest unfixed crack at each time unit. Instead of repeatedly calculating the growing size of every crack, the algorithm assigns each crack a fixed priority based on its initial size and arrival time. A Max Heap stores the unfixed cracks so that the crack with the highest priority can be selected efficiently.
+
+The algorithm also maintains the number of remaining cracks and the sum of their priorities. These values allow the total water flow from all unfixed cracks to be calculated in constant time. When no cracks are waiting to be repaired, the simulation skips directly to the next arrival time and accounts for the water drained during the empty time units.
 
 --------------------------------------------------------------------------------
 Problem 2: Algorithm
 --------------------------------------------------------------------------------
-The algorithm uses a self-implemented Priority Queue based on a Max Heap to determine whether all cracks can be repaired before the floodwater reaches the threshold. The main idea is to repair the currently largest unfixed crack at each time unit. Instead of repeatedly calculating the growing size of every crack, the algorithm assigns each crack a fixed priority based on its initial size and arrival time. A Max Heap stores the unfixed cracks so that the crack with the highest priority can be selected efficiently.
-
-The algorithm also maintains the number of remaining cracks and the sum of their priorities. These values allow the total water flow from all unfixed cracks to be calculated in constant time. When no cracks are waiting to be repaired, the simulation skips directly to the next arrival time and accounts for the water drained during the empty time units.
 
 step1: read the input and initialize the simulation
 --------------------------------------------------------------------------------
@@ -426,15 +424,22 @@ Each crack is inserted and extracted at most once. The number of time units proc
 Therefore, the overall time complexity is: 'o(n log n)'. The Max Heap and the input records require 'o(n)' auxiliary space.
 
 
+
+--------------------------------------------------------------------------------
+Problem2: Interesting Aspects
+--------------------------------------------------------------------------------
+Implements a custom Max Heap to efficiently select the crack with the highest current size.
+
+Uses event-driven simulation and an aggregate flow calculation to handle large inputs efficiently, avoiding unnecessary time-by-time processing when no cracks are active.
+
 --------------------------------------------------------------------------------
 Problem2: How to Run
 --------------------------------------------------------------------------------
 
-Run the program from the `Final` directory using Python 3. The input files are located in the `Input/floodInput/` directory.
+Run the program from the ‘Final’ directory using Python 3. The input files are located in the ‘Input/floodInput/’ directory.
 
 To run the program with an individual test file, use the following commands:
 
-```bash
 python3 flood.py < Input/floodInput/flood_1.txt
 python3 flood.py < Input/floodInput/flood_2.txt
 python3 flood.py < Input/floodInput/flood_3.txt
@@ -447,9 +452,6 @@ python3 flood.py < Input/floodInput/flood_9.txt
 python3 flood.py < Input/floodInput/flood_10.txt
 python3 flood.py < Input/floodInput/flood_11.txt
 python3 flood.py < Input/floodInput/flood_12.txt
-```
-
-Each command runs `flood.py` using the corresponding input file. The program prints the result to the terminal.
 
 All twelve supplied test files were executed successfully, and their outputs matched the expected results.
 
@@ -462,14 +464,15 @@ Problem 3: Paving the Park Trails Using Kruskal's Algorithm
 --------------------------------------------------------------------------------
 Problem 3: Introduction 
 --------------------------------------------------------------------------------
+Main Idea:
 
+The algorithm uses Kruskal's Algorithm and a self-implemented Union-Find (Disjoint Set Union) structure to find a Minimum Spanning Tree (MST) with the lowest possible total cost.
+
+The algorithm sorts all trails by cost and considers them from the lowest cost to the highest cost. Union-Find is used to determine whether adding a trail would create a cycle. A trail is accepted only when its two endpoints belong to different groups. The algorithm stops as soon as ‘n - 1’ trails have been accepted, because all sites are then connected with no cycles.
 
 --------------------------------------------------------------------------------
 Problem 3: Algorithm
 --------------------------------------------------------------------------------
-The algorithm uses Kruskal's Algorithm and a self-implemented Union-Find (Disjoint Set Union) structure to find a Minimum Spanning Tree (MST) with the lowest possible total cost.
-
-The algorithm sorts all trails by cost and considers them from the lowest cost to the highest cost. Union-Find is used to determine whether adding a trail would create a cycle. A trail is accepted only when its two endpoints belong to different groups. The algorithm stops as soon as ‘n - 1’ trails have been accepted, because all sites are then connected with no cycles.
 
 step 1: read the input and store the sites and trails
 --------------------------------------------------------------------------------
@@ -489,11 +492,11 @@ step 1: read the input and store the sites and trails
 
 7. Let 'n' be the number of sites and 'm' be the number of possible trails.
 
-** Explaination: Why represent the park as a weighted undirected graph? **
+**Explaination: Why represent the park as a weighted undirected graph?**
 
 The sites are the vertices, and the trails are the edges connecting them. Since visitors can walk along a trail in either direction, the graph is undirected. Each edge has a weight representing the cost of paving that trail. This graph representation allows the problem to be solved as a Minimum Spanning Tree problem.
 
-** Explaination: Why preserve the original trail information? **
+**Explaination: Why preserve the original trail information?**
 
 The problem requires accepted trails to be printed in the order Kruskal's Algorithm accepts them, with each trail written exactly as it appears in the input. Therefore, the algorithm must retain the original endpoint order and cost of every trail instead of reconstructing the output from the sorted graph.
 
@@ -505,12 +508,13 @@ Step 2: Sort all trails by cost
 
 2. Do not combine or remove trails that connect the same pair of sites. Each trail must be considered according to its cost and its original input position
 
-** Explaination: Why sort the trails by cost? **
+**Explaination: Why sort the trails by cost?**
 
 It considers the cheapest available trail first and accepts it if adding it connects two different groups without creating a cycle.
 Sorting the trails in ascending order ensures that the algorithm always considers lower-cost trails before higher-cost trails.
 
-** Explaination: Why preserve input order when costs are equal?
+**Explaination: Why preserve input order when costs are equal?**
+
 The problem explicitly requires trails with equal costs to be considered in their original input order.
 
 Step 3: Initialize the union-find structure
@@ -524,8 +528,8 @@ Step 3: Initialize the union-find structure
 4. initialize an empty list to store the accepted trails and set the total cost to 0
 
 
-** Explaination: how dose union-find work? **
---------------------------------------------------------------------------------
+**Explaination: how dose union-find work?**
+
 Union-Find is a data structure that maintains disjoint groups of connected sites. Each group has a representative, also called its root or leader. Every site stores a parent pointer that eventually leads to the representative of its group
 
 It supports three main operations:
@@ -536,8 +540,8 @@ It supports three main operations:
 
 'UNION(a, b)': Find the roots of the two sites. If the roots are different, merge their groups by connecting one root to the other
 
-** Explaination: why use union-find ? **
---------------------------------------------------------------------------------
+**Explaination: why use union-find ?**
+
 As trails are accepted, separate groups of sites gradually merge into larger connected groups. Union-Find makes it possible to determine efficiently whether two sites are already connected, even when they are connected indirectly through several previously accepted trails.
 
 
@@ -567,7 +571,7 @@ Case 2: The representatives are the same.
 3. Reject the current trail because accepting it would create a cycle
 4. Do not change the accepted-trail list or the total cost
 
-** Explaination: Why does comparing the representatives detect a cycle? **
+**Explaination: Why does comparing the representatives detect a cycle?**
 
 1. If two endpoints have the same representative, they are already connected through the accepted trails. Adding another edge between them would create a cycle.
 
@@ -576,7 +580,7 @@ Case 2: The representatives are the same.
 3. The Union-Find parent links are only used to maintain group membership. 
 
 
-** Explaination: Why use Union by Size and Path Compression? **
+**Explaination: Why use Union by Size and Path Compression?**
 
 To make the Union-Find operations more efficient:
 
@@ -586,6 +590,7 @@ Path Compression: During FIND(x), make the visited nodes point directly to the r
 
 
 step5: stop when all sites are connected
+--------------------------------------------------------------------------------
 
 1. After each accepted trail, check the number of accepted trails
 
@@ -596,11 +601,12 @@ step5: stop when all sites are connected
 4. Do not examine any remaining trails after this condition is reached
 
 
-** Explaination: Why stop after accepting n - 1 trails? **
+**Explaination: Why stop after accepting n - 1 trails?**
 
 A spanning tree with n vertices always contains exactly n - 1 edges. Since every accepted trail connects two different groups, accepting a trail never creates a cycle. Each accepted trail reduces the number of separate groups by one. Initially there are n groups. After accepting n - 1 trails, only one group remains, meaning all sites are connected.
 
 step6: handle special cases and output the result
+--------------------------------------------------------------------------------
 
 1. If there is only one site, no trail is necessary. Print 'Trails' to pave: followed by 'Total cost: 0'.
 
@@ -612,22 +618,30 @@ Finally, print 'Total cost': followed by the sum of the costs of all accepted tr
 
 
 --------------------------------------------------------------------------------
+Problem3: Interesting Aspects
+--------------------------------------------------------------------------------
+
+Implements Kruskal's algorithm with a Union-Find data structure to construct a minimum spanning tree.
+
+Uses path compression and union by size to make connectivity checks and set merging efficient, while also detecting whether all sites can be connected.
+
+--------------------------------------------------------------------------------
 Problem3: How to Run
 --------------------------------------------------------------------------------
-Run the program from the `Final` directory using Python 3. The input files are located in the `Input/parkInput/` directory.
+Run the program from the 'Final' directory using Python 3. The input files are located in the 'Input/parkInput/' directory.
 
 The following commands run the program on all eight supplied test files:
 
 **Test 1**
-```bash
+
 python3 kruskal.py < Input/parkInput/park_input1.txt
-```
+
 Expected total cost: `23`
 
 **Test 2**
-```bash
+
 python3 kruskal.py < Input/parkInput/park_input2.txt
-```
+
 Expected output:
 ```text
 Trails to pave:
@@ -635,42 +649,42 @@ Total cost: 0
 ```
 
 **Test 3**
-```bash
+
 python3 kruskal.py < Input/parkInput/park_input3.txt
-```
+
 Expected total cost: `15`
 
 **Test 4**
-```bash
+
 python3 kruskal.py < Input/parkInput/park_input4.txt
-```
+
 Expected output:
 ```text
 Cannot connect all sites
 ```
 
 **Test 5**
-```bash
+
 python3 kruskal.py < Input/parkInput/park_input5.txt
-```
+
 Expected total cost: `22`
 
 **Test 6**
-```bash
+
 python3 kruskal.py < Input/parkInput/park_input6.txt
-```
+
 Expected total cost: `56`
 
 **Test 7**
-```bash
+
 python3 kruskal.py < Input/parkInput/park_input7.txt
-```
+
 Expected total cost: `52`
 
 **Test 8**
-```bash
+
 python3 kruskal.py < Input/parkInput/park_input8.txt
-```
+
 Expected total cost: `230`
 
 All eight supplied test files were executed successfully, and the program produced the expected results.
