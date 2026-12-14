@@ -426,6 +426,32 @@ Each crack is inserted and extracted at most once. The number of time units proc
 Therefore, the overall time complexity is: 'o(n log n)'. The Max Heap and the input records require 'o(n)' auxiliary space.
 
 
+--------------------------------------------------------------------------------
+Problem2: How to Run
+--------------------------------------------------------------------------------
+
+Run the program from the `Final` directory using Python 3. The input files are located in the `Input/floodInput/` directory.
+
+To run the program with an individual test file, use the following commands:
+
+```bash
+python3 flood.py < Input/floodInput/flood_1.txt
+python3 flood.py < Input/floodInput/flood_2.txt
+python3 flood.py < Input/floodInput/flood_3.txt
+python3 flood.py < Input/floodInput/flood_4.txt
+python3 flood.py < Input/floodInput/flood_5.txt
+python3 flood.py < Input/floodInput/flood_6.txt
+python3 flood.py < Input/floodInput/flood_7.txt
+python3 flood.py < Input/floodInput/flood_8.txt
+python3 flood.py < Input/floodInput/flood_9.txt
+python3 flood.py < Input/floodInput/flood_10.txt
+python3 flood.py < Input/floodInput/flood_11.txt
+python3 flood.py < Input/floodInput/flood_12.txt
+```
+
+Each command runs `flood.py` using the corresponding input file. The program prints the result to the terminal.
+
+All twelve supplied test files were executed successfully, and their outputs matched the expected results.
 
  
 --------------------------------------------------------------------------------
