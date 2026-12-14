@@ -585,4 +585,66 @@ step6: handle special cases and output the result
 Finally, print 'Total cost': followed by the sum of the costs of all accepted trails.
 
 
+--------------------------------------------------------------------------------
+Problem3: How to Run
+--------------------------------------------------------------------------------
+Run the program from the `Final` directory using Python 3. The input files are located in the `Input/parkInput/` directory.
 
+The following commands run the program on all eight supplied test files:
+
+**Test 1**
+```bash
+python3 kruskal.py < Input/parkInput/park_input1.txt
+```
+Expected total cost: `23`
+
+**Test 2**
+```bash
+python3 kruskal.py < Input/parkInput/park_input2.txt
+```
+Expected output:
+```text
+Trails to pave:
+Total cost: 0
+```
+
+**Test 3**
+```bash
+python3 kruskal.py < Input/parkInput/park_input3.txt
+```
+Expected total cost: `15`
+
+**Test 4**
+```bash
+python3 kruskal.py < Input/parkInput/park_input4.txt
+```
+Expected output:
+```text
+Cannot connect all sites
+```
+
+**Test 5**
+```bash
+python3 kruskal.py < Input/parkInput/park_input5.txt
+```
+Expected total cost: `22`
+
+**Test 6**
+```bash
+python3 kruskal.py < Input/parkInput/park_input6.txt
+```
+Expected total cost: `56`
+
+**Test 7**
+```bash
+python3 kruskal.py < Input/parkInput/park_input7.txt
+```
+Expected total cost: `52`
+
+**Test 8**
+```bash
+python3 kruskal.py < Input/parkInput/park_input8.txt
+```
+Expected total cost: `230`
+
+All eight supplied test files were executed successfully, and the program produced the expected results.
