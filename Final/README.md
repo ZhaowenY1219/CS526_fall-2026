@@ -553,7 +553,7 @@ It supports three main operations:
 
 'FIND(x)': Follow the parent links until reaching the root of the group. The root identifies which group contains site x
 
-'UNION(a, b)': Find the roots of the two sites. If the roots are different, merge their groups by connecting one root to the other
+'UNION(root_a, root_b)': Merge two different groups using the root returned by FIND. Attach the root of the smaller group to the root of the larger group and update the size of the new group.
 
 **Explanation: why use union-find ?**
 
@@ -576,7 +576,7 @@ Case 1: The representatives are different
 2. Accept the trail because it connects two previously separate groups without creating a cycle
 3. Add the original trail record to the accepted-trail list
 4. Add its cost to the total cost
-5. Call UNION(u, v) to merge the two groups
+5. Call UNION(root_u, root_v) to merge the two groups
 
 
 Case 2: The representatives are the same.
