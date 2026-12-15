@@ -12,11 +12,10 @@ Problem 1: Introduction
 --------------------------------------------------------------------------------
 Main Idea:
 
-1.In order to find the longest descending ski path starting from the cell with the highest altitude. 
-2.The mountain is represented as a directed graph in which each cell is a vertex and each legal downhill move is a directed edge.
-3.The cells are then arranged in descending order of altitude. 
-4.Dynamic Programming is used to record the maximum number of moves from a highest-altitude starting cell to each reachable cell.
-
+1. Any cell in the mountain can be chosen as the starting point of a descending ski path.
+2. The mountain is represented as a directed graph in which each cell is a vertex and each legal downhill move is a directed edge.
+3. The cells are then arranged in descending order of altitude.
+4. Dynamic Programming is used to record the maximum number of moves in a descending path ending at each cell, considering paths that can start from any cell.
 --------------------------------------------------------------------------------
 Problem 1: Algorithm
 --------------------------------------------------------------------------------
@@ -25,9 +24,8 @@ Step 1: Read the input and identify the highest altitude
 --------------------------------------------------------------------------------
 
 1. Read the number of rows 'm', the number of columns 'n', and the altitude values in the matrix
-2. Examine all cells to find the maximum altitude in the matrix
-3. A cell containing the maximum altitude is a valid starting cell for the ski run
-4. If multiple cells have the same maximum altitude, treat each of them as a possible starting cell
+2. Every cell in the matrix is a possible starting point for a descending ski path
+3. No global maximum altitude needs to be identified 
 
 **Expalnation: why identify the highest altitude first?**
 
@@ -95,11 +93,9 @@ Step4: Initialize the Dynamic Programming table
 
 1. Create a two-dimentional DP table with the same dimensions as the altitude matrix
 
-2. Define 'DP[i][j]' as the maximum number of moves from any highest-altitude starting cell to cell(i,j), following only valid descending moves
+2. Define 'DP[i][j]' as the maximum number of moves in any valid descending  path ending at cell(i,j), where the path may start from any cell
 
-3. Initialize every entry in the DP table to -1. This indicates that no valid descending path from a highest-altitude starting cell has reached that cell yet
-
-4. Set the DP value of every cell whose altitude equals the maximum altitude to 0
+3. Initialize every entry in the DP table to 0. Since every cell can be a starting point with zero moves
 
 **Explaination: Why initialize the starting cells to 0?**
 
@@ -114,20 +110,20 @@ A value of '-1' indicates that a cell has not yet been reached by any valid desc
 Step 5: Process the cells in topological order and update the DP table
 --------------------------------------------------------------------------------
 
-1. Starting from the highest vertex, traverse the topological order obtained in Step 3
+1. Traverse every cell in the topological order obtained in Step3
 
-2. For each cell(i,j), frist check its DP value
+2. For each cell(i,j), frist check its current DP value
 
-3. If 'DP[i][j]' is -1, skip the cell as it can not be reached from any highest-altitude starting cell through a valid descending path
+3. Since every cell can be a starting point and all DP values are initialized to 0, every cell must be processed. Do not skip any cell
 
-4. Otherwise, examine all 8 neighboring positions
+4. Examine all 8 neighboring positions of current cell
 
-5. For each 'neighbor(x,y)', check the following two conditions:
+5. For each neighbor(x,y), check the following two conditions:
    5.1 the neighbor must be within the matrix boundaries
    5.2 the neighbor's altitude must be strictly lower than the current cell's altitude
 
 6. If both conditions are satisfied, a legal downhill move exists from (i,j) to (x,y). Update the neighbor's DP value using:
-        DP[X][Y] = max(DP[x][y], DP[i][j]+1)
+        DP[x][y] = max(DP[x][y], DP[i][j]+1)
    6.1 'DP[i][j]+1' represents a path that reaches the neighboring cell by taking one additional move from the current cell
    6.2 Use max() because the same cell may be reached through different descending paths. The DP table must retain the greatest number of           moves found so far.
 
