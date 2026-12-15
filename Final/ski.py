@@ -187,39 +187,24 @@ def get_topological_order(altitudes, m, n):
 
 
 # ============================================================
-# Step 4: Find the maximum altitude
-# Step 5: Initialize the Dynamic Programming table
-# Step 6: Process cells in topological order and update DP
-# Step 7: Find and output the final answer
+# Step 4: Initialize the Dynamic Programming table
+# Step 5: Process cells in topological order and update DP
+# Step 6: Find and output the final answer
 # ============================================================
 
 def longest_ski_run(altitudes, m, n):
 
     total_cells = m * n
 
-    # Find the highest altitude in the matrix.
-    max_altitude = max(altitudes)
-
     # Generate the topological order using iterative DFS.
     order = get_topological_order(altitudes, m, n)
 
-    # Initialize the DP table with -1.
-    # -1 means the cell has not been reached
-    # from any highest-altitude starting cell.
-    dp = array("q", [-1]) * total_cells
-
-    # Initialize every highest-altitude cell as a starting point.
-    for cell in range(total_cells):
-
-        if altitudes[cell] == max_altitude:
-            dp[cell] = 0
+    # Initialize the DP table with 0.
+    # Every cell can be a starting point with zero moves.
+    dp = array("q", [0]) * total_cells
 
     # Process all cells in topological order.
     for current in order:
-
-        # Skip cells that cannot be reached from a starting point.
-        if dp[current] == -1:
-            continue
 
         row, col = divmod(current, n)
 
@@ -251,7 +236,7 @@ def longest_ski_run(altitudes, m, n):
 
                     dp[neighbor] = next_distance
 
-    # The DP values already represent the number of moves.
+    # The DP values represent the number of moves.
     answer = max(dp)
 
     return answer
