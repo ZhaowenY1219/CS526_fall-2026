@@ -14,22 +14,18 @@ Main Idea:
 
 1. Any cell in the mountain can be chosen as the starting point of a descending ski path.
 2. The mountain is represented as a directed graph in which each cell is a vertex and each legal downhill move is a directed edge.
-3. The cells are then arranged in descending order of altitude.
+3. The cells are then arranged in a topological order that places each cell before its lowe-altitude neighbors.
 4. Dynamic Programming is used to record the maximum number of moves in a descending path ending at each cell, considering paths that can start from any cell.
 --------------------------------------------------------------------------------
 Problem 1: Algorithm
 --------------------------------------------------------------------------------
 
-Step 1: Read the input and identify the highest altitude
+Step 1: Read the input
 --------------------------------------------------------------------------------
 
 1. Read the number of rows 'm', the number of columns 'n', and the altitude values in the matrix
 2. Every cell in the matrix is a possible starting point for a descending ski path
 3. No global maximum altitude needs to be identified 
-
-**Expalnation: why identify the highest altitude first?**
-
-The skier starts from a highest-altitude cell and can only move to cells with strictly lower altitudes identifying the maximum altitude establishes the valide starting point
 
 Step2: Represent the mountain as a directed graph
 --------------------------------------------------------------------------------
@@ -76,13 +72,13 @@ Step3: Generate a topological order using iterative DFS
 
 9. Reverse the DONE list to obtain the topological order of the graph
 
-**Explaination: Why use DFS to generate a topological order?**
+**Explanation: Why use DFS to generate a topological order?**
 
 The graph is a DAG, so a topological ordering exists. In DFS, a cell is marked DONE only after all of its valid lower-altitude neighbors have been fully explored. Therefore, a cell is added to the DONE list after all vertices reachable through its outgoing edges have been completed.
 
 Reversing the DONE list places each higher-altitude vertex before its lower-altitude neighbors. This produces a valid topological order for the graph.
 
-**Explaination: Why use an explicit stack instead of recursion?**
+**Explanation: Why use an explicit stack instead of recursion?**
 
 DFS naturally uses a stack to keep track of the current path. The lecture demonstrates this using the IN PROGRESS vertices. An explicit stack performs the same depth-first exploration without relying on Python's recursive call stack.
 
@@ -91,28 +87,25 @@ Each stack entry also stores the next neighboring direction to examine. This all
 Step4: Initialize the Dynamic Programming table 
 --------------------------------------------------------------------------------
 
-1. Create a two-dimentional DP table with the same dimensions as the altitude matrix
+1. Create a two-dimensional DP table with the same dimensions as the altitude matrix
 
 2. Define 'DP[i][j]' as the maximum number of moves in any valid descending  path ending at cell(i,j), where the path may start from any cell
 
 3. Initialize every entry in the DP table to 0. Since every cell can be a starting point with zero moves
 
-**Explaination: Why initialize the starting cells to 0?**
+**Explaination: Why initialize every cell to 0?**
 
-A path starts at a highest-altitude cell. Before making any move, the skier has traveled zero steps. Therefore, the initial DP value of each valid starting cell is 0.
+Any cell in the mountain can be chosen as the starting point of a descending ski path. Before making any move, the skier has traveled zero steps. Therefore, every cell is initialized to 0.
 
-If multiple cells have the same maximum altitude, initialize all of them to 0, allowing the algorithm to consider every valid highest-altitude starting location.
+As the algorithm processes the cells in topological order, longer descending paths are discovered and the corresponding DP calues are updated
 
-**Explaination: Why initialize the other cells to -1?**
-
-A value of '-1' indicates that a cell has not yet been reached by any valid descending path from a highest-altitude starting cell. This allows the algorithm to distinguish reachable cells from cells that cannot be part of a valid ski path starting at the highest altitude.
 
 Step 5: Process the cells in topological order and update the DP table
 --------------------------------------------------------------------------------
 
-1. Traverse every cell in the topological order obtained in Step3
+1. Traverse every cell in the topological order obtained in Step 3
 
-2. For each cell(i,j), frist check its current DP value
+2. For each cell(i,j), frist check its current DP value to calculate possible path lengths to its lower-altitude neighbors
 
 3. Since every cell can be a starting point and all DP values are initialized to 0, every cell must be processed. Do not skip any cell
 
@@ -135,7 +128,7 @@ Every directed edge goes from a higher-altitude cell to a lower-altitude cell. T
 
 When a cell is processed, all of its possible higher-altitude predecessors have already been processed. Their DP values are therefore available.
 
-By examining every legal downhill move and keeping the maximum value, the algorithm considers all possible paths from the highest-altitude starting cells and records the longest path found for each reachable cell.
+By examining every legal downhill move and keeping the maximum value, the algorithm considers all possible descending paths starting from any cells and records the longest path found for each reachable cell.
 
 Step 6: Determine and output the final answer
 --------------------------------------------------------------------------------
@@ -215,7 +208,7 @@ Problem 2: Algorithm
 Step1: Read the input and initialize the simulation
 --------------------------------------------------------------------------------
 
-1. Read the number of cracks 'n', the fllod threshold 'threshold', and the drainage amount 'drain'.
+1. Read the number of cracks 'n', the flood threshold 'threshold', and the drainage amount 'drain'.
 
 2. Read the 'n'crack records. each record contains:
    2.1 'arrival_time': the time unit in which the crack appears
@@ -229,7 +222,7 @@ Step1: Read the input and initialize the simulation
 
 6. Initialize an empty Max Heap to store the cracks that have appeared but have not yet been repaired
 
-**Explaination: Why use the given arrival order?**
+**Explanation: Why use the given arrival order?**
 
 The problem guarantees that cracks are listed in non-decreasing order of arrival time. Therefore, the algorithm can read and process the cracks from beginning to end, adding each group of new cracks when its arrival time is reached. No additional sorting of the input records is necessary.
 
@@ -320,11 +313,11 @@ The saved root entry is returned as the crack selected for repair.
 
 If multiple cracks have the same priority, use their original input positions to establish a consistent order. Since their current sizes are equal at the same time, repairing either one has the same effect on the total water flow.
 
-**Explaination: Why use a Max Heap?**
+**Explanation: Why use a Max Heap?**
 
 A Max Heap is suitable because the algorithm must repeatedly select the unfixed crack with the highest priority. The root of a Max Heap always contains the maximum key, allowing the algorithm to identify and remove the next crack to repair without searching through all unfixed cracks.
 
-**Explaination: Why use an array-based complete binary tree?**
+**Explanation: Why use an array-based complete binary tree?**
 
 A heap is a complete binary tree. Every level is full except possibly the last level, which is filled from left to right. This structure can be represented efficiently using an array without gaps.
 
@@ -333,17 +326,17 @@ Step4: Repair one crack in each time unit
 
 At the beginning of each time unit 't', follow the order specified by the problem:
 
-1. insert all new cracks that appear at time 't' into the Max Heap
+1. Insert all new cracks that appear at time 't' into the Max Heap
 
-2. if the heap is not empty, extract the crack eith the maximum priority. This represents repairing that crack during the current time unit
+2. If the heap is not empty, extract the crack with the maximum priority. This represents repairing that crack during the current time unit
 
-3. remove its priority from 'priority_sum'
+3. Remove its priority from 'priority_sum'
 
-4. decrease 'remaining_count' by 1
+4. Decrease 'remaining_count' by 1
 
-5. the extracted crack is no longer included in the total water flow for this time unit
+5. The extracted crack is no longer included in the total water flow for this time unit
 
-**Explaination: which crack should be repaired first, and why?**
+**Explanation: which crack should be repaired first, and why?**
 
 The algorithm repairs the currently largest unfixed crack. To justify this choice, consider two available cracks, A and B, where A is currently larger than B. Suppose a repair schedule repairs B first and repairs A at a later time
 
@@ -368,7 +361,7 @@ If 'remaining_count' is the number of unfixed cracks and ' priority_sum' is the 
 
 3. At the end of the time unit, the remaining cracks increase in size by 1. This increase is automatically reflected when the next time unit is used in the formula.
 
-**Explaination: why dose this optimization work?**
+**Explaination: why does this optimization work?**
 
 Every remaining crack grows at exactly the same rate. Instead of updating every crack individually, the algorithm represents the total flow using the number of remaining cracks and the sum of their fixed priorities. When time increases from 't' to 't + 1', the expression 'remaining_count * t + priority_sum' automatically increases by 'remaining_count', which accounts for the growth of every remaining crack. This avoids repeatedly modifying all entries in the heap.
 
@@ -379,7 +372,7 @@ Step6: Update the floodwater level and check the threshold
 
 2. the water level can not be negative, so use: 'water = max(0, water + total_flow - drain)'
 
-3. update the historical maxinmum water level: ' max_water = max(max_water, water)'
+3. update the historical maximum water level: ' max_water = max(max_water, water)'
 
 4. if the new water level is greater than or equal to the threshold, flooding occurs immediately
 
@@ -388,7 +381,7 @@ Step6: Update the floodwater level and check the threshold
    5.2 the current time unit
    5.3 the current water level
 
-**Explaination: why check the threshold after every time unit?**
+**Explanation: why check the threshold after every time unit?**
 
 The problem states that flooding occurs as soon as the water level equals or exceeds the threshold during the water adjustment step. Therefore, the algorithm must check the threshold immediately after calculating the new water level and before moving to the next time unit.
 
@@ -407,7 +400,7 @@ Step7: Skip time units when no unfixed cracks are present
 
 6. Set the current time to the next crack's arrival time and continue the simulation
 
-**Explaination: why skip empty time units?**
+**Explanation: why skip empty time units?**
 
 When no unfixed cracks are present, the only change in the water level is drainage. The water level can only decrease or remain at zero, so it cannot cause a new flood during this interval.
 
@@ -416,11 +409,11 @@ Calculating the total drainage for the entire gap produces the same result as si
 Step 8: Determine the final result
 --------------------------------------------------------------------------------
 
-1. Continue the sumulation until all cracks have appeared and the Max Heap becomes empty
+1. Continue the simulation until all cracks have appeared and the Max Heap becomes empty
 
 2. If the threshold was reached during any time unit, the algorithm has already stopped and reported the flooding time and water level
 
-3. If all cracks have been repaired and the water level never reached the theshold, output: 'SAFE'; The maximum water level recorded during the simulation
+3. If all cracks have been repaired and the water level never reached the threshold, output: 'SAFE'; The maximum water level recorded during the simulation
 
 4. The water continues to drain after all cracks are repaired, but it can not increases the historical maximum. Therefore, no additional time simulation is needed after the final crack has been fixed.
 
@@ -429,13 +422,13 @@ Step 8: Determine the final result
 
 Let 'n' be the total number of cracks
 
-The algorithm uses the following optimizations to handle large input files efficently:
+The algorithm uses the following optimizations to handle large input files efficiently:
 
-1. Custom Priority Queue / Max Heap: The Priority Queue is implemented using an array-based Max Heap rather than a built-in heap library. Each crack is inserted once and extracted at most once. Insertion uses Upheap Bubbling, and extraction uses Downheap Bubbling. Each operation requires 'o(log n)' time.
+1. Custom Priority Queue / Max Heap: The Priority Queue is implemented using an array-based Max Heap rather than a built-in heap library. Each crack is inserted once and extracted at most once. Insertion uses Upheap Bubbling, and extraction uses Downheap Bubbling. Each operation requires 'O(log n)' time.
 
-2. Fixed Priorities: the priority ' initial_size - arrival_time' never changes. The algorithm dose not update every crack's size after each time unit
+2. Fixed Priorities: the priority ' initial_size - arrival_time' never changes. The algorithm does not update every crack's size after each time unit
 
-3. Aggregate Flow Calculation: the total incoming flow is calculated using 'remaining_count * current_time + priority_sum', which requires 'o(1)' time instead of scanning all unfixed cracks
+3. Aggregate Flow Calculation: the total incoming flow is calculated using 'remaining_count * current_time + priority_sum', which requires 'O(1)' time instead of scanning all unfixed cracks
 
 4. Event-Driven Simulation: when the heap is empty, the algorithm jumps directly to the next arrival time and calculates the total drainage for the skipped interval in one operation
 
@@ -443,7 +436,7 @@ The algorithm uses the following optimizations to handle large input files effic
 
 Each crack is inserted and extracted at most once. The number of time units processed while the heap is non-empty is therefore at most 'n', because one crack is repaired in each such time unit. Empty intervals are skipped in constant time.
 
-Therefore, the overall time complexity is: 'o(n log n)'. The Max Heap and the input records require 'o(n)' auxiliary space.
+Therefore, the overall time complexity is: 'O(n log n)'. The Max Heap and the input records require 'O(n)' auxiliary space.
 
 --------------------------------------------------------------------------------
 Problem2: Interesting Aspects
@@ -511,11 +504,11 @@ Step 1: Read the input and store the sites and trails
 
 7. Let 'n' be the number of sites and 'm' be the number of possible trails
 
-**Explaination: Why represent the park as a weighted undirected graph?**
+**Explanation: Why represent the park as a weighted undirected graph?**
 
 The sites are the vertices, and the trails are the edges connecting them. Since visitors can walk along a trail in either direction, the graph is undirected. Each edge has a weight representing the cost of paving that trail. This graph representation allows the problem to be solved as a Minimum Spanning Tree problem.
 
-**Explaination: Why preserve the original trail information?**
+**Explanation: Why preserve the original trail information?**
 
 The problem requires accepted trails to be printed in the order Kruskal's Algorithm accepts them, with each trail written exactly as it appears in the input. Therefore, the algorithm must retain the original endpoint order and cost of every trail instead of reconstructing the output from the sorted graph.
 
@@ -527,12 +520,12 @@ Step 2: Sort all trails by cost
 
 2. Do not combine or remove trails that connect the same pair of sites. Each trail must be considered according to its cost and its original input position
 
-**Explaination: Why sort the trails by cost?**
+**Explanation: Why sort the trails by cost?**
 
 It considers the cheapest available trail first and accepts it if adding it connects two different groups without creating a cycle.
 Sorting the trails in ascending order ensures that the algorithm always considers lower-cost trails before higher-cost trails.
 
-**Explaination: Why preserve input order when costs are equal?**
+**Explanation: Why preserve input order when costs are equal?**
 
 The problem explicitly requires trails with equal costs to be considered in their original input order.
 
@@ -550,7 +543,7 @@ Step 3: Initialize the union-find structure
 4. initialize an empty list to store the accepted trails and set the total cost to 0
 
 
-**Explaination: how dose union-find work?**
+**Explanation: how dose union-find work?**
 
 Union-Find is a data structure that maintains disjoint groups of connected sites. Each group has a representative, also called its root or leader. Every site stores a parent pointer that eventually leads to the representative of its group
 
@@ -562,7 +555,7 @@ It supports three main operations:
 
 'UNION(a, b)': Find the roots of the two sites. If the roots are different, merge their groups by connecting one root to the other
 
-**Explaination: why use union-find ?**
+**Explanation: why use union-find ?**
 
 As trails are accepted, separate groups of sites gradually merge into larger connected groups. Union-Find makes it possible to determine efficiently whether two sites are already connected, even when they are connected indirectly through several previously accepted trails.
 
@@ -593,7 +586,7 @@ Case 2: The representatives are the same.
 3. Reject the current trail because accepting it would create a cycle
 4. Do not change the accepted-trail list or the total cost
 
-**Explaination: Why does comparing the representatives detect a cycle?**
+**Explanation: Why does comparing the representatives detect a cycle?**
 
 1. If two endpoints have the same representative, they are already connected through the accepted trails. Adding another edge between them would create a cycle.
 
@@ -602,7 +595,7 @@ Case 2: The representatives are the same.
 3. The Union-Find parent links are only used to maintain group membership. 
 
 
-**Explaination: Why use Union by Size and Path Compression?**
+**Explanation: Why use Union by Size and Path Compression?**
 
 To make the Union-Find operations more efficient:
 
@@ -622,14 +615,14 @@ Step5: Stop when all sites are connected
 
 4. Do not examine any remaining trails after this condition is reached
 
-**Explaination: Why stop after accepting n - 1 trails?**
+**Explanation: Why stop after accepting n - 1 trails?**
 
 A spanning tree with n vertices always contains exactly n - 1 edges. Since every accepted trail connects two different groups, accepting a trail never creates a cycle. Each accepted trail reduces the number of separate groups by one. Initially there are n groups. After accepting n - 1 trails, only one group remains, meaning all sites are connected.
 
 Step6: Handle special cases and output the result
 --------------------------------------------------------------------------------
 
-1. If there is only one site, no trail is necessary. Print 'Trails' to pave: followed by 'Total cost: 0'
+1. If there is only one site, no trail is necessary. Print 'Trails to pave:' followed by 'Total cost: 0'
 
 2. If all possible trails have been examined and fewer than n - 1 trails have been accepted, the graph cannot connect all sites. Print 'Cannot connect all sites'
 
